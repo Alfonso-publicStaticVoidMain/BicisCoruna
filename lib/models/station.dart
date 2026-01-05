@@ -6,6 +6,9 @@ class Station {
     final StationInfo info;
     final StationStatus status;
 
+    // I trust that the information is coherent, so no checks are performed, but some may be recommended:
+    //      info.stationId == status.stationId
+    //      info.capacity == status.bikesAvailable + status.docksAvailable
     const Station({
         required this.info,
         required this.status,

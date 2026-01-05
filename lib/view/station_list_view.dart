@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:biciscoruna/view/station_card.dart';
 import 'package:flutter/material.dart';
 import '../viewmodel/station_viewmodel.dart';
