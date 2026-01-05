@@ -23,6 +23,7 @@ class Station {
     // Status fields
     int get bikesAvailable => status.bikesAvailable;
     int get docksAvailable => status.docksAvailable;
+    int get docksDisabled => status.docksDisabled;
     bool get isInstalled => status.isInstalled;
     bool get isRenting => status.isRenting;
     bool get isReturning => status.isReturning;

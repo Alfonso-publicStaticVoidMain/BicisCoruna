@@ -15,6 +15,7 @@ class StationViewModel extends ChangeNotifier {
     StationViewState get state => _state;
 
     Timer? _pollingTimer;
+    Timer? _debounce;
 
     StationViewModel(this.repository);
 
@@ -101,6 +102,11 @@ class StationViewModel extends ChangeNotifier {
         notifyListeners();
     }
 
+    void setSearchQueryDebounced(String query, {Duration duration = const Duration(milliseconds: 350)}) {
+        _debounce?.cancel();
+        _debounce = Timer(duration, () => setSearchQuery(query));
+    }
+
     void toggleOnlyFavourites() {
         _state = _state.copyWith(showOnlyFavourites: !_state.showOnlyFavourites, expandedStationId: null);
         notifyListeners();
@@ -130,7 +136,7 @@ class StationViewModel extends ChangeNotifier {
         });
     }
 
-    void stopAutoRefresh() {
+    void _stopAutoRefresh() {
         _pollingTimer?.cancel();
         _pollingTimer = null;
     }
@@ -155,7 +161,8 @@ class StationViewModel extends ChangeNotifier {
 
     @override
     void dispose() {
-        stopAutoRefresh();
+        _stopAutoRefresh();
+        _debounce?.cancel();
         super.dispose();
     }
 

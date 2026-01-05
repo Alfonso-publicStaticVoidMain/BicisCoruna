@@ -9,6 +9,7 @@ void main() async {
 
     final viewModel = StationViewModel(StationRepository(ApiClient()));
     await viewModel.loadStations();
+    viewModel.startAutoRefresh();
 
     runApp(MyApp(vm: viewModel));
 }
@@ -25,9 +26,9 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
                 useMaterial3: true,
-                colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+                colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)
             ),
-            home: StationListView(vm: vm),
+            home: StationListView(vm: vm)
         );
     }
 }
