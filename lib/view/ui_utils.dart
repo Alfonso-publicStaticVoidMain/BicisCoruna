@@ -6,6 +6,6 @@ class UiUtils {
         Icon(favouriteIconData(selected), color: isColored ? favouriteIconColor(selected) : Colors.white);
 
     static IconData favouriteIconData(bool selected) => selected ? Icons.star : Icons.star_border;
-    static Color? favouriteIconColor(bool selected) => selected ? Colors.amber : null;
+    static Color? favouriteIconColor(bool selected) => selected ? Colors.amber.shade600 : null;
 
 }

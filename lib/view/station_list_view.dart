@@ -1,57 +1,67 @@
-import 'package:biciscoruna/view/station_card.dart';
 import 'package:flutter/material.dart';
+
+import '../localization/lang_key.dart';
+import '../localization/localization_viewmodel.dart';
+import '../view/station_card.dart';
 import '../viewmodel/station_viewmodel.dart';
+import 'language_selection.dart';
 import 'ui_utils.dart';
 
 class StationListView extends StatelessWidget {
     final StationViewModel vm;
+    final LocalizationViewModel lang;
 
-    const StationListView({super.key, required this.vm});
+    const StationListView({
+        super.key,
+        required this.vm,
+        required this.lang
+    });
 
     @override
     Widget build(BuildContext context) {
         return AnimatedBuilder(
-            animation: vm,
+            animation: Listenable.merge([vm, lang]),
             builder: (_, __) {
                 final state = vm.state;
+
                 if (state.isLoading) return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
                 return Scaffold(
                     appBar: AppBar(
                         backgroundColor: Theme.of(context).colorScheme.primary,
                         title: TextField(
-                            decoration: const InputDecoration(
-                                hintText: 'Search stations...',
+                            decoration: InputDecoration(
+                                hintText: lang.t(LangKey.searchStations),
                                 border: InputBorder.none,
-                                hintStyle: TextStyle(color: Colors.white),
+                                hintStyle: const TextStyle(color: Colors.white),
                             ),
                             style: const TextStyle(color: Colors.white),
-                            onChanged: (query) => vm.setSearchQueryDebounced(query),
+                            onChanged: vm.setSearchQueryDebounced,
                         ),
                         actions: [
+                            LanguageSelectorButton(lang: lang),
                             IconButton(
                                 icon: UiUtils.favouriteIcon(state.showOnlyFavourites),
                                 onPressed: vm.toggleOnlyFavourites,
+                                color: Colors.white,
                             ),
                         ],
                     ),
                     body: ListView(
                         children: vm.filteredStations.map((station) {
-                            final isFav = state.favourites.contains(station.id);
-                            final expanded = state.expandedStationId == station.id;
-
                             return StationCard(
                                 key: ValueKey(station.id),
                                 station: station,
-                                isExpanded: expanded,
-                                isFavourite: isFav,
+                                isExpanded: state.expandedStationId == station.id,
+                                isFavourite: state.favourites.contains(station.id),
                                 onToggleFavourite: () => vm.toggleFavourite(station.id),
                                 onToggleExpanded: () => vm.toggleExpanded(station.id),
+                                lang: lang
                             );
-                        }).toList(),
-                    ),
+                        }).toList()
+                    )
                 );
-            },
+            }
         );
     }
 }

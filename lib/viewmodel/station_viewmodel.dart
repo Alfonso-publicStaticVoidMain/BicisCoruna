@@ -52,7 +52,7 @@ class StationViewModel extends ChangeNotifier {
 
     // Favourites
     Future<File> _favouritesFile() async {
-        final dir = await getApplicationDocumentsDirectory();
+        final Directory dir = await getApplicationDocumentsDirectory();
         return File('${dir.path}/favourites.csv');
     }
 
@@ -68,7 +68,6 @@ class StationViewModel extends ChangeNotifier {
     Future<Set<String>> _loadFavourites() async {
         final File file = await _favouritesFile();
         if (!await file.exists()) {
-            // Fallback: read asset CSV (empty at first)
             final String initialCsv = await rootBundle.loadString('assets/persistence/favourites.csv');
             await file.create(recursive: true);
             await file.writeAsString(initialCsv);
@@ -84,8 +83,7 @@ class StationViewModel extends ChangeNotifier {
     }
 
     Future<void> toggleFavourite(String stationId) async {
-        final Set<String> currentFavourites = await _loadFavourites();
-        final Set<String> newFavourites = Set<String>.from(currentFavourites);
+        final Set<String> newFavourites = Set<String>.from(_state.favourites);
 
         if (newFavourites.contains(stationId)) { newFavourites.remove(stationId); }
         else { newFavourites.add(stationId); }
@@ -117,15 +115,14 @@ class StationViewModel extends ChangeNotifier {
         notifyListeners();
     }
 
-    List<Station> get filteredStations {
-        return _state.stations.where((s) {
+    List<Station> get filteredStations =>
+        _state.stations.where((s) {
             if (_state.showOnlyFavourites && !_state.favourites.contains(s.id)) { return false; }
             if (_state.searchQuery.isNotEmpty &&
                 !s.name.toLowerCase().contains(_state.searchQuery.toLowerCase())) { return false; }
 
             return true;
         }).toList();
-    }
 
     // Auto-refresh
     void startAutoRefresh({Duration interval = const Duration(seconds: 15)}) {

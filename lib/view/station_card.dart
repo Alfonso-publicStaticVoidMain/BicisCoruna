@@ -1,5 +1,7 @@
+import 'package:biciscoruna/localization/lang_key.dart';
 import 'package:biciscoruna/view/ui_utils.dart';
 import 'package:flutter/material.dart';
+import '../localization/localization_viewmodel.dart';
 import '../models/station.dart';
 
 class StationCard extends StatelessWidget {
@@ -8,6 +10,7 @@ class StationCard extends StatelessWidget {
     final bool isFavourite;
     final VoidCallback onToggleFavourite;
     final VoidCallback onToggleExpanded;
+    final LocalizationViewModel lang;
 
     const StationCard({
         super.key,
@@ -16,14 +19,15 @@ class StationCard extends StatelessWidget {
         required this.isFavourite,
         required this.onToggleFavourite,
         required this.onToggleExpanded,
+        required this.lang
     });
 
     Color _backgroundColor() {
-        if (station.bikesAvailable == 0) return Colors.red.shade300;
-        final ratio = station.bikesAvailable / station.capacity;
-        if (ratio < 0.3) return Colors.orange.shade300;
-        if (ratio < 0.6) return Colors.yellow.shade300;
-        return Colors.green.shade300;
+        if (station.bikesAvailable == 0) return Colors.red.shade100;
+        final double ratio = station.bikesAvailable / station.capacity;
+        if (ratio < 0.3) return Colors.orange.shade100;
+        if (ratio < 0.6) return Colors.yellow.shade100;
+        return Colors.green.shade100;
     }
 
     @override
@@ -42,16 +46,31 @@ class StationCard extends StatelessWidget {
                         onTap: onToggleExpanded
                     ),
                     Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                        child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
+                        child: Wrap(
+                            spacing: 12,
+                            runSpacing: 6,
                             children: [
-                                Text('${station.bikesAvailable}/${station.capacity} vehicles'),
-                                Text('${station.docksAvailable} docks available'),
-                                Text('${station.docksDisabled} disabled docks')
-                            ]
-                        )
-                    ),
+                                Text(
+                                    '${station.bikesAvailable}/${station.capacity} ${lang.t(LangKey.vehicles)}',
+                                    softWrap: false,
+                                    overflow: TextOverflow.visible,
+                                ),
+                                Text(
+                                    '${station.docksAvailable} ${lang.t(LangKey.docksAvailable)}',
+                                    softWrap: false,
+                                    overflow: TextOverflow.visible,
+                                ),
+                                Text(
+                                    '${station.docksDisabled} ${lang.t(LangKey.docksDisabled)}',
+                                    softWrap: false,
+                                    overflow: TextOverflow.visible,
+                                ),
+                            ],
+                        ),
+                    )
+                    ,
+
                     if (isExpanded) Padding(
                         padding: const EdgeInsets.all(8),
                         child: Column(
@@ -65,5 +84,3 @@ class StationCard extends StatelessWidget {
         );
     }
 }
-
-
