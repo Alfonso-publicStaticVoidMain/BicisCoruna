@@ -29,36 +29,46 @@ class StationListView extends StatelessWidget {
                 return Scaffold(
                     appBar: AppBar(
                         backgroundColor: Theme.of(context).colorScheme.primary,
-                        title: TextField(
-                            decoration: InputDecoration(
-                                hintText: lang.t(LangKey.searchStations),
-                                border: InputBorder.none,
-                                hintStyle: const TextStyle(color: Colors.white),
-                            ),
-                            style: const TextStyle(color: Colors.white),
-                            onChanged: vm.setSearchQueryDebounced,
+                        title: Row(
+                            children: [
+                                const Icon(Icons.search, color: Colors.white, size: 22),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                    child: TextField(
+                                        decoration: InputDecoration(
+                                            hintText: lang.t(LangKey.searchStations),
+                                            border: InputBorder.none,
+                                            hintStyle: const TextStyle(color: Colors.white70),
+                                            isDense: true,
+                                            contentPadding: EdgeInsets.zero,
+                                        ),
+                                        style: const TextStyle(color: Colors.white),
+                                        onChanged: vm.setSearchQueryDebounced,
+                                    ),
+                                ),
+                            ],
                         ),
+
                         actions: [
                             LanguageSelectorButton(lang: lang),
                             IconButton(
                                 icon: UiUtils.favouriteIcon(state.showOnlyFavourites),
                                 onPressed: vm.toggleOnlyFavourites,
-                                color: Colors.white,
-                            ),
-                        ],
+                                color: Colors.white
+                            )
+                        ]
                     ),
                     body: ListView(
-                        children: vm.filteredStations.map((station) {
-                            return StationCard(
-                                key: ValueKey(station.id),
+                        children: vm.filteredStations.map((station) =>
+                            StationCard(
                                 station: station,
                                 isExpanded: state.expandedStationId == station.id,
                                 isFavourite: state.favourites.contains(station.id),
                                 onToggleFavourite: () => vm.toggleFavourite(station.id),
                                 onToggleExpanded: () => vm.toggleExpanded(station.id),
                                 lang: lang
-                            );
-                        }).toList()
+                            )
+                        ).toList()
                     )
                 );
             }

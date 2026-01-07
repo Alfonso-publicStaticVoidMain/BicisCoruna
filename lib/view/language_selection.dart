@@ -12,19 +12,11 @@ class LanguageSelectorButton extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
         return TextButton(
-            onPressed: () {
-                showDialog(
-                    context: context,
-                    builder: (_) => LanguageSelectorDialog(lang: lang),
-                );
-            },
+            onPressed: () => showDialog(context: context, builder: (_) => LanguageSelectorDialog(lang: lang)),
             child: Text(
                 lang.language.name.toUpperCase(),
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                ),
-            ),
+                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)
+            )
         );
     }
 }

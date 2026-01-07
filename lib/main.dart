@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'localization/language.dart';
 import 'localization/localization_viewmodel.dart';
 import 'repository/api_client.dart';
 import 'repository/station_repository.dart';

@@ -5,7 +5,7 @@ class StationViewState {
     final Set<String> favourites;
     final String searchQuery;
     final bool showOnlyFavourites;
-    final String? expandedStationId;
+    final String expandedStationId;
     final bool isLoading;
     final String? error;
 
@@ -22,9 +22,9 @@ class StationViewState {
     factory StationViewState.initial() => const StationViewState(
         stations: [],
         favourites: {},
-        searchQuery: '',
+        searchQuery: "",
         showOnlyFavourites: false,
-        expandedStationId: null,
+        expandedStationId: "",
         isLoading: true,
         error: null,
     );
@@ -42,12 +42,11 @@ class StationViewState {
             stations: stations ?? this.stations,
             favourites: favourites ?? this.favourites,
             searchQuery: searchQuery ?? this.searchQuery,
-            showOnlyFavourites:
-            showOnlyFavourites ?? this.showOnlyFavourites,
-            expandedStationId:
-            expandedStationId ?? this.expandedStationId,
+            showOnlyFavourites: showOnlyFavourites ?? this.showOnlyFavourites,
+            expandedStationId: expandedStationId ?? this.expandedStationId,
             isLoading: isLoading ?? this.isLoading,
             error: error,
         );
     }
+
 }

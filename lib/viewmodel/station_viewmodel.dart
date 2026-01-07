@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'station_view_state.dart';
@@ -15,7 +14,7 @@ class StationViewModel extends ChangeNotifier {
     StationViewState get state => _state;
 
     Timer? _pollingTimer;
-    Timer? _debounce;
+    Timer? _debounceTimer;
 
     StationViewModel(this.repository);
 
@@ -68,10 +67,9 @@ class StationViewModel extends ChangeNotifier {
     Future<Set<String>> _loadFavourites() async {
         final File file = await _favouritesFile();
         if (!await file.exists()) {
-            final String initialCsv = await rootBundle.loadString('assets/persistence/favourites.csv');
             await file.create(recursive: true);
-            await file.writeAsString(initialCsv);
-            return _parseCsvFileContents(initialCsv);
+            await file.writeAsString("");
+            return <String>{};
         }
         final String contents = await file.readAsString();
         return _parseCsvFileContents(contents);
@@ -101,17 +99,17 @@ class StationViewModel extends ChangeNotifier {
     }
 
     void setSearchQueryDebounced(String query, {Duration duration = const Duration(milliseconds: 350)}) {
-        _debounce?.cancel();
-        _debounce = Timer(duration, () => setSearchQuery(query));
+        _debounceTimer?.cancel();
+        _debounceTimer = Timer(duration, () => setSearchQuery(query));
     }
 
     void toggleOnlyFavourites() {
-        _state = _state.copyWith(showOnlyFavourites: !_state.showOnlyFavourites, expandedStationId: null);
+        _state = _state.copyWith(showOnlyFavourites: !_state.showOnlyFavourites, expandedStationId: "");
         notifyListeners();
     }
 
     void toggleExpanded(String stationId) {
-        _state = _state.copyWith(expandedStationId: _state.expandedStationId == stationId ? null : stationId);
+        _state = _state.copyWith(expandedStationId: _state.expandedStationId == stationId ? "" : stationId);
         notifyListeners();
     }
 
@@ -159,7 +157,7 @@ class StationViewModel extends ChangeNotifier {
     @override
     void dispose() {
         _stopAutoRefresh();
-        _debounce?.cancel();
+        _debounceTimer?.cancel();
         super.dispose();
     }
 
