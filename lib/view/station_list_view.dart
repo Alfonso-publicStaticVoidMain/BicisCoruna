@@ -40,13 +40,13 @@ class StationListView extends StatelessWidget {
                                             border: InputBorder.none,
                                             hintStyle: const TextStyle(color: Colors.white70),
                                             isDense: true,
-                                            contentPadding: EdgeInsets.zero,
+                                            contentPadding: EdgeInsets.zero
                                         ),
                                         style: const TextStyle(color: Colors.white),
-                                        onChanged: vm.setSearchQueryDebounced,
-                                    ),
-                                ),
-                            ],
+                                        onChanged: vm.setSearchQueryDebounced
+                                    )
+                                )
+                            ]
                         ),
 
                         actions: [

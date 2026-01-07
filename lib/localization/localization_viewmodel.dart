@@ -7,7 +7,7 @@ import 'language.dart';
 import 'translations.dart';
 
 class LocalizationViewModel extends ChangeNotifier {
-    Language _language = Language.en;
+    Language _language = _default;
 
     LocalizationViewModel();
 
@@ -35,7 +35,6 @@ class LocalizationViewModel extends ChangeNotifier {
         if (!await file.exists()) {
             await file.create(recursive: true);
             await file.writeAsString(_default.name);
-            setLanguage(_default);
             return;
         }
         langCode = await file.readAsString();

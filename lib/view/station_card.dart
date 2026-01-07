@@ -59,17 +59,17 @@ class StationCard extends StatelessWidget {
                                     Text(
                                         '${station.bikesAvailable}/${station.capacity} ${lang.t(LangKey.vehicles)}',
                                         softWrap: false,
-                                        overflow: TextOverflow.visible,
+                                        overflow: TextOverflow.visible
                                     ),
                                     Text(
                                         '${station.docksAvailable} ${lang.t(LangKey.docksAvailable)}',
                                         softWrap: false,
-                                        overflow: TextOverflow.visible,
+                                        overflow: TextOverflow.visible
                                     ),
                                     Text(
                                         '${station.docksDisabled} ${lang.t(LangKey.docksDisabled)}',
                                         softWrap: false,
-                                        overflow: TextOverflow.visible,
+                                        overflow: TextOverflow.visible
                                     )
                                 ]
                             )

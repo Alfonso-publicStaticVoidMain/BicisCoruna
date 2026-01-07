@@ -24,10 +24,7 @@ class LanguageSelectorButton extends StatelessWidget {
 class LanguageSelectorDialog extends StatelessWidget {
     final LocalizationViewModel lang;
 
-    const LanguageSelectorDialog({
-        super.key,
-        required this.lang,
-    });
+    const LanguageSelectorDialog({super.key, required this.lang});
 
     @override
     Widget build(BuildContext context) {
@@ -46,9 +43,9 @@ class LanguageSelectorDialog extends StatelessWidget {
                     children: Language.values.map((language) => RadioListTile<Language>(
                         value: language,
                         title: Text(lang.t(language.langKey))
-                    )).toList(),
-                ),
-            ),
+                    )).toList()
+                )
+            )
         );
     }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:biciscoruna/models/station_status.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -93,14 +94,14 @@ class StationViewModel extends ChangeNotifier {
     }
 
     // UI state
-    void setSearchQuery(String query) {
+    void _setSearchQuery(String query) {
         _state = _state.copyWith(searchQuery: query);
         notifyListeners();
     }
 
     void setSearchQueryDebounced(String query, {Duration duration = const Duration(milliseconds: 350)}) {
         _debounceTimer?.cancel();
-        _debounceTimer = Timer(duration, () => setSearchQuery(query));
+        _debounceTimer = Timer(duration, () => _setSearchQuery(query));
     }
 
     void toggleOnlyFavourites() {
@@ -114,13 +115,10 @@ class StationViewModel extends ChangeNotifier {
     }
 
     List<Station> get filteredStations =>
-        _state.stations.where((s) {
-            if (_state.showOnlyFavourites && !_state.favourites.contains(s.id)) { return false; }
-            if (_state.searchQuery.isNotEmpty &&
-                !s.name.toLowerCase().contains(_state.searchQuery.toLowerCase())) { return false; }
-
-            return true;
-        }).toList();
+        _state.stations.where((station) => !(
+            (_state.showOnlyFavourites && !_state.favourites.contains(station.id))
+            || (_state.searchQuery.isNotEmpty && !station.name.toLowerCase().contains(_state.searchQuery.toLowerCase()))
+        )).toList();
 
     // Auto-refresh
     void startAutoRefresh({Duration interval = const Duration(seconds: 15)}) {
@@ -131,33 +129,26 @@ class StationViewModel extends ChangeNotifier {
         });
     }
 
-    void _stopAutoRefresh() {
-        _pollingTimer?.cancel();
-        _pollingTimer = null;
-    }
-
     Future<void> _refreshStatuses() async {
         if (_state.stations.isEmpty) return;
 
-        final statusList = await repository.fetchStationStatus();
-        final statusById = {for (final s in statusList) s.stationId : s};
+        final Map<String, StationStatus> statusById = {
+            for (final status in await repository.fetchStationStatus()) status.stationId : status
+        };
 
-        final updatedStations = _state.stations
-            .map((station) {
-                final newStatus = statusById[station.id];
-                if (newStatus != null) { return station.withStatus(newStatus); }
-                return station;
-            })
-            .toList();
-
-        _state = _state.copyWith(stations: updatedStations);
+        _state = _state.copyWith(stations: _state.stations
+            .map((station) => statusById[station.id] != null ? station.withStatus(statusById[station.id]!) : station)
+            .toList()
+        );
         notifyListeners();
     }
 
     @override
     void dispose() {
-        _stopAutoRefresh();
+        _pollingTimer?.cancel();
+        _pollingTimer = null;
         _debounceTimer?.cancel();
+        _debounceTimer = null;
         super.dispose();
     }
 
