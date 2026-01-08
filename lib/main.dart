@@ -8,12 +8,8 @@ import 'view/station_list_view.dart';
 void main() async {
     WidgetsFlutterBinding.ensureInitialized();
 
-    final StationViewModel viewModel = StationViewModel(StationRepository(ApiClient()));
-    await viewModel.loadStations();
-    viewModel.startAutoRefresh();
-
-    final LocalizationViewModel langViewModel = LocalizationViewModel();
-    langViewModel.loadLanguage();
+    final StationViewModel viewModel = await StationViewModel.init(StationRepository(ApiClient()));
+    final LocalizationViewModel langViewModel = await LocalizationViewModel.init();
 
     runApp(MyApp(vm: viewModel, lang: langViewModel));
 }

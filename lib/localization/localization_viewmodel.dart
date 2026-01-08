@@ -7,13 +7,19 @@ import 'language.dart';
 import 'translations.dart';
 
 class LocalizationViewModel extends ChangeNotifier {
-    Language _language = _default;
+    Language _language;
 
-    LocalizationViewModel();
+    LocalizationViewModel._(this._language);
 
     Language get language => _language;
 
-    static final Language _default = Language.en;
+    static const Language _default = Language.en;
+
+    static Future<LocalizationViewModel> init() async {
+        final lvm = LocalizationViewModel._(_default);
+        await lvm._loadLanguage();
+        return lvm;
+    }
 
     Future<void> setLanguage(Language newLanguage) async {
         if (_language == newLanguage) return;
@@ -29,7 +35,7 @@ class LocalizationViewModel extends ChangeNotifier {
         return File('${dir.path}/language.txt');
     }
 
-    Future<void> loadLanguage() async {
+    Future<void> _loadLanguage() async {
         final File file = await _localizationFile();
         String langCode;
         if (!await file.exists()) {
