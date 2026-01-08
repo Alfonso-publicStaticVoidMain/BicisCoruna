@@ -17,6 +17,7 @@ class StationViewModel extends ChangeNotifier {
     Timer? _pollingTimer;
     Timer? _debounceTimer;
 
+    /// Private canonical constructor.
     StationViewModel._(this.repository);
 
     /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository] and
@@ -142,10 +143,10 @@ class StationViewModel extends ChangeNotifier {
 
     /// Gets the [Station]s filtered by the query and favourites (if applicable).
     ///
-    /// If [_state.showOnlyFavourites] is true, we'll filter out the [Station]s whose [Station.id] are not present in the
-    /// [_state.favourites] set.
+    /// If [_state.showOnlyFavourites] is true, it'll filter out the [Station]s whose [Station.id] are not present in
+    /// the [_state.favourites] set.
     ///
-    /// If [_state.searchQuery] is not empty, we'll filter out the [Station]s whose [Station.name] in lower case doesn't
+    /// If [_state.searchQuery] is not empty, it'll filter out the [Station]s whose [Station.name] in lower case doesn't
     /// contain the query in lower case.
     List<Station> get filteredStations {
         final String query = _state.searchQuery.toLowerCase();
@@ -179,8 +180,8 @@ class StationViewModel extends ChangeNotifier {
         };
 
         _state = _state.copyWith(stations: _state.stations
-              .map((station) => statusById[station.id] != null ? station.withStatus(statusById[station.id]!) : station)
-              .toList()
+            .map((station) => statusById[station.id] != null ? station.withStatus(statusById[station.id]!) : station)
+            .toList()
         );
         notifyListeners();
     }

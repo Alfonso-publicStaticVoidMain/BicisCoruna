@@ -6,9 +6,6 @@ class Station {
     final StationInfo info;
     final StationStatus status;
 
-    // I trust that the information is coherent, so no checks are performed, but some may be recommended:
-    //      info.stationId == status.stationId
-    //      info.capacity == status.bikesAvailable + status.docksAvailable
     const Station({
         required this.info,
         required this.status,
@@ -32,9 +29,9 @@ class Station {
     bool get isReturning => status.isReturning;
     List<VehicleAvailability> get vehicleTypesAvailable => status.vehicleTypesAvailable;
 
-    Station withStatus(StationStatus s) => Station(info: info, status: s);
+    Station withStatus(StationStatus status) => Station(info: info, status: status);
 
     @override
-    String toString() => 'Station(id: $id, name: $name, bikesAvailable: $bikesAvailable)';
+    String toString() => "Station(id: $id, name: $name, bikesAvailable: $bikesAvailable)";
 
 }

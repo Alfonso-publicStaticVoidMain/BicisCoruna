@@ -9,13 +9,17 @@ import 'translations.dart';
 class LocalizationViewModel extends ChangeNotifier {
     Language _language;
 
+    /// Private canonical constructor.
     LocalizationViewModel._(this._language);
 
+    /// Public getter of the [_language] attribute.
     Language get language => _language;
 
+    /// Default language (english).
     static const Language _default = Language.en;
 
-    /// Initializes this viewmodel, loading the language on the local file.
+    /// Creates a new view model with the default language, initializes it to load the one stored in the local file,
+    /// then returns it.
     static Future<LocalizationViewModel> init() async {
         final lvm = LocalizationViewModel._(_default);
         await lvm._loadLanguage();
@@ -33,6 +37,7 @@ class LocalizationViewModel extends ChangeNotifier {
     /// Translates a language key to the current language of the viewmodel.
     String t(LangKey key) => Translations.values[_language]?[key] ?? key.name;
 
+    /// Gets the expected location of the preferred language file.
     Future<File> _localizationFile() async {
         final Directory dir = await getApplicationDocumentsDirectory();
         return File('${dir.path}/language.txt');
