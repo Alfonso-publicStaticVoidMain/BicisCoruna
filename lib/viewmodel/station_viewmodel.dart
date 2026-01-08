@@ -185,6 +185,9 @@ class StationViewModel extends ChangeNotifier {
         notifyListeners();
     }
 
+    /// Sets the error of the [_state] to null.
+    void resetError() => _state = _state.copyWith(error: null);
+
     /// Cancels and sets to null the [_pollingTimer] and [_debounceTimer] attributes as well as calling the parent
     /// [dispose] method.
     @override
@@ -195,4 +198,5 @@ class StationViewModel extends ChangeNotifier {
         _debounceTimer = null;
         super.dispose();
     }
+
 }

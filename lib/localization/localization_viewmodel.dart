@@ -15,12 +15,14 @@ class LocalizationViewModel extends ChangeNotifier {
 
     static const Language _default = Language.en;
 
+    /// Initializes this viewmodel, loading the language on the local file.
     static Future<LocalizationViewModel> init() async {
         final lvm = LocalizationViewModel._(_default);
         await lvm._loadLanguage();
         return lvm;
     }
 
+    /// Updates the language if the new one is different, then saves it to the local file and notifies listeners.
     Future<void> setLanguage(Language newLanguage) async {
         if (_language == newLanguage) return;
         _language = newLanguage;
@@ -28,6 +30,7 @@ class LocalizationViewModel extends ChangeNotifier {
         notifyListeners();
     }
 
+    /// Translates a language key to the current language of the viewmodel.
     String t(LangKey key) => Translations.values[_language]?[key] ?? key.name;
 
     Future<File> _localizationFile() async {
@@ -35,18 +38,19 @@ class LocalizationViewModel extends ChangeNotifier {
         return File('${dir.path}/language.txt');
     }
 
+    /// Loads the language stored in the local file and sets it. If the file doesn't exist, creates one containing the
+    /// [_default] language's code.
     Future<void> _loadLanguage() async {
         final File file = await _localizationFile();
-        String langCode;
         if (!await file.exists()) {
             await file.create(recursive: true);
             await file.writeAsString(_default.name);
             return;
         }
-        langCode = await file.readAsString();
-        setLanguage(Language.fromString(langCode));
+        setLanguage(Language.fromString(await file.readAsString()));
     }
 
+    /// Saves the current language's code on the local file, overwriting the previous contents.
     Future<void> _saveLanguage(Language lang) async {
         final File file = await _localizationFile();
         await file.writeAsString(lang.name);

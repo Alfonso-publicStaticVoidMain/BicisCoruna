@@ -24,6 +24,19 @@ class StationListView extends StatelessWidget {
             builder: (_, __) {
                 final state = vm.state;
 
+                if (state.error != null && state.error!.isNotEmpty) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text(state.error!),
+                                duration: const Duration(seconds: 3),
+                            )
+                        );
+
+                        vm.resetError();
+                    });
+                }
+
                 if (state.isLoading) return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
                 return Scaffold(
