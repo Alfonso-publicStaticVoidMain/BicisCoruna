@@ -4,6 +4,7 @@ import '../localization/lang_key.dart';
 import '../localization/localization_viewmodel.dart';
 import '../view/station_card.dart';
 import '../viewmodel/station_viewmodel.dart';
+import 'error_box.dart';
 import 'language_selection.dart';
 import 'ui_utils.dart';
 
@@ -23,19 +24,7 @@ class StationListView extends StatelessWidget {
             animation: Listenable.merge([vm, lang]),
             builder: (_, __) {
                 final state = vm.state;
-
-                if (state.error != null && state.error!.isNotEmpty) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                                content: Text(state.error!),
-                                duration: const Duration(seconds: 3),
-                            )
-                        );
-
-                        vm.resetError();
-                    });
-                }
+                String? error = state.error;
 
                 if (state.isLoading) return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
@@ -71,17 +60,22 @@ class StationListView extends StatelessWidget {
                             )
                         ]
                     ),
-                    body: ListView(
-                        children: vm.filteredStations.map((station) =>
-                            StationCard(
-                                station: station,
-                                isExpanded: state.expandedStationId == station.id,
-                                isFavourite: state.favourites.contains(station.id),
-                                onToggleFavourite: () => vm.toggleFavourite(station.id),
-                                onToggleExpanded: () => vm.toggleExpanded(station.id),
-                                lang: lang
+                    body: Column(
+                        children: [
+                            if (error != null && error.isNotEmpty) ErrorBox(error: error),
+                            ListView(
+                                children: vm.filteredStations.map((station) =>
+                                    StationCard(
+                                        station: station,
+                                        isExpanded: state.expandedStationId == station.id,
+                                        isFavourite: state.favourites.contains(station.id),
+                                        onToggleFavourite: () => vm.toggleFavourite(station.id),
+                                        onToggleExpanded: () => vm.toggleExpanded(station.id),
+                                        lang: lang
+                                    )
+                                ).toList()
                             )
-                        ).toList()
+                        ]
                     )
                 );
             }
