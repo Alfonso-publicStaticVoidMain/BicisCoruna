@@ -14,12 +14,12 @@ class FakeRepository extends StationRepository {
         ];
     }
 
-    @override
-    Future<List<StationStatus>> fetchStationStatus() async {
-        return [
-            StationStatus(stationId: "1", bikesAvailable: 2, docksAvailable: 0, docksDisabled: 0, isInstalled: true, isRenting: true, isReturning: true, vehicleTypesAvailable: []),
-            StationStatus(stationId: "2", bikesAvailable: 2, docksAvailable: 0, docksDisabled: 0, isInstalled: true, isRenting: true, isReturning: true, vehicleTypesAvailable: [])
-        ];
-    }
+    // @override
+    // Future<List<StationStatus>> fetchStationStatus() async {
+    //     return [
+    //         StationStatus(stationId: "1", bikesAvailable: 2, docksAvailable: 0, docksDisabled: 0, isInstalled: true, isRenting: true, isReturning: true, vehicleTypesAvailable: []),
+    //         StationStatus(stationId: "2", bikesAvailable: 2, docksAvailable: 0, docksDisabled: 0, isInstalled: true, isRenting: true, isReturning: true, vehicleTypesAvailable: [])
+    //     ];
+    // }
 
 }

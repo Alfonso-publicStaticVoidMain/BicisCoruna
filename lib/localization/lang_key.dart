@@ -6,6 +6,7 @@ enum LangKey {
     docksAvailable,
     docksDisabled,
     searchStations,
+    lastUpdated,
     selectLanguage,
     english,
     spanish,

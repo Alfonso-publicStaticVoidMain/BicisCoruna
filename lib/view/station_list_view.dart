@@ -63,17 +63,19 @@ class StationListView extends StatelessWidget {
                     body: Column(
                         children: [
                             if (error != null && error.isNotEmpty) ErrorBox(error: error),
-                            ListView(
-                                children: vm.filteredStations.map((station) =>
-                                    StationCard(
-                                        station: station,
-                                        isExpanded: state.expandedStationId == station.id,
-                                        isFavourite: state.favourites.contains(station.id),
-                                        onToggleFavourite: () => vm.toggleFavourite(station.id),
-                                        onToggleExpanded: () => vm.toggleExpanded(station.id),
-                                        lang: lang
-                                    )
-                                ).toList()
+                            Expanded(
+                                child: ListView(
+                                    children: vm.filteredStations.map((station) =>
+                                        StationCard(
+                                            station: station,
+                                            isExpanded: state.expandedStationId == station.id,
+                                            isFavourite: state.favourites.contains(station.id),
+                                            onToggleFavourite: () => vm.toggleFavourite(station.id),
+                                            onToggleExpanded: () => vm.toggleExpanded(station.id),
+                                            lang: lang
+                                        )
+                                    ).toList()
+                                )
                             )
                         ]
                     )

@@ -11,7 +11,8 @@ class Translations {
             LangKey.vehicle : "vehicle",
             LangKey.vehicles : "vehicles",
             LangKey.vehiclesAvailable : "available vehicles",
-            LangKey.selectLanguage : "Select language:",
+            LangKey.lastUpdated : "Last updated",
+            LangKey.selectLanguage : "Select language",
             LangKey.english : "English",
             LangKey.spanish : "Spanish",
             LangKey.galician : "Galician"
@@ -25,7 +26,8 @@ class Translations {
             LangKey.vehicle : "vehículo",
             LangKey.vehicles : "vehículos",
             LangKey.vehiclesAvailable : "vehículos disponibles",
-            LangKey.selectLanguage : "Escoge un idioma:",
+            LangKey.lastUpdated : "Actualizado",
+            LangKey.selectLanguage : "Escoge un idioma",
             LangKey.english : "Inglés",
             LangKey.spanish : "Español",
             LangKey.galician : "Gallego"
@@ -39,7 +41,8 @@ class Translations {
             LangKey.vehicle : "vehículo",
             LangKey.vehicles : "vehículos",
             LangKey.vehiclesAvailable : "vehículos dispoñíbeis",
-            LangKey.selectLanguage : "Escolle un idioma:",
+            LangKey.lastUpdated : "Actualizado",
+            LangKey.selectLanguage : "Escolle un idioma",
             LangKey.english : "Inglés",
             LangKey.spanish : "Español",
             LangKey.galician : "Galego"

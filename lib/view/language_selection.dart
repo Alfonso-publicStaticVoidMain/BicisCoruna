@@ -29,7 +29,7 @@ class LanguageSelectorDialog extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
         return AlertDialog(
-            title: Text(lang.t(LangKey.selectLanguage)),
+            title: Text("${lang.t(LangKey.selectLanguage)}:"),
             content: RadioGroup<Language>(
                 groupValue: lang.language,
                 onChanged: (Language? value) {

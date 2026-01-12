@@ -76,14 +76,24 @@ class StationCard extends StatelessWidget {
                         ),
 
                         if (isExpanded)
-                            Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: Column(
-                                    children: station.vehicleTypesAvailable
-                                        .map((v) => Text('${v.vehicleTypeId}: ${v.count}'))
-                                        .toList()
-                                )
-                            )
+                        Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                    ...station.vehicleTypesAvailable
+                                        .map((v) => Text('${v.vehicleTypeId}: ${v.count}')),
+
+                                    const SizedBox(height: 8),
+
+                                    Text(
+                                        '${lang.t(LangKey.lastUpdated)}: ${station.status.timeUpdated}',
+                                        style: Theme.of(context).textTheme.bodySmall,
+                                    ),
+                                ],
+                            ),
+                        )
+
                     ],
                 )
             )
