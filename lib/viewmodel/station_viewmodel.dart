@@ -108,8 +108,14 @@ class StationViewModel extends ChangeNotifier {
 
     /// Sets the [_state] to contain the given search query.
     void _setSearchQuery(String query) {
-        _state = _state.copyWith(searchQuery: query);
+        _state = _state.copyWith(searchQuery: query, expandedStationId: "");
         notifyListeners();
+    }
+
+    /// Same as [_setSearchQuery], but accessible for testing.
+    @visibleForTesting
+    void setSearchQueryOnlyForTesting(String query) {
+        _setSearchQuery(query);
     }
 
     /// Sets a timer to wait a given [duration] (default of 350 ms) and then call the [_setSearchQuery] on the given
@@ -140,13 +146,13 @@ class StationViewModel extends ChangeNotifier {
     /// contain the query in lower case.
     List<Station> get filteredStations {
         final String query = _state.searchQuery.toLowerCase();
-        final bool areWeShowingFavs = _state.showOnlyFavourites;
-        final bool doWeHaveQuery = _state.searchQuery.isNotEmpty;
+        final bool showOnlyFavourites = _state.showOnlyFavourites;
+        final bool emptyQuery = _state.searchQuery.isEmpty;
         final Set<String> favourites = _state.favourites;
 
         return _state.stations.where((station) =>
-            (!areWeShowingFavs || favourites.contains(station.id)) &&
-                (!doWeHaveQuery || station.name.toLowerCase().contains(query))
+            (!showOnlyFavourites || favourites.contains(station.id))
+            && (emptyQuery || station.name.toLowerCase().contains(query))
         ).toList();
     }
 
@@ -154,11 +160,9 @@ class StationViewModel extends ChangeNotifier {
     void _startAutoRefresh({Duration interval = const Duration(seconds: 15)}) {
         _pollingTimer?.cancel();
         _pollingTimer = Timer.periodic(interval, (_) async {
-                try { await _refreshStatuses();
-                }
-                catch (_) { }
-            }
-        );
+            try { await _refreshStatuses(); }
+            catch (_) { }
+        });
     }
 
     /// Updates the status of the [Station]s into new objects and updates the [_status] with them.

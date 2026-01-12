@@ -29,8 +29,8 @@ class LocalizationViewModel extends ChangeNotifier {
     /// Updates the language if the new one is different, then saves it to the local file and notifies listeners.
     Future<void> setLanguage(Language newLanguage) async {
         if (_language == newLanguage) return;
-        _language = newLanguage;
         await _saveLanguage(newLanguage);
+        _language = newLanguage;
         notifyListeners();
     }
 
@@ -48,8 +48,8 @@ class LocalizationViewModel extends ChangeNotifier {
     Future<void> _loadLanguage() async {
         final File file = await _localizationFile();
         if (!await file.exists()) {
-            await file.create(recursive: true);
-            await file.writeAsString(_default.name);
+            File newFile = await file.create(recursive: true);
+            await newFile.writeAsString(_default.name);
             return;
         }
         setLanguage(Language.fromString(await file.readAsString()));
