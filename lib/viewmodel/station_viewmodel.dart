@@ -20,6 +20,9 @@ class StationViewModel extends ChangeNotifier {
     /// Private canonical constructor.
     StationViewModel._(this.repository);
 
+    @visibleForTesting
+    StationViewModel(this.repository, this._state);
+
     /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository] and
     /// starting the auto-refresh of their state.
     static Future<StationViewModel> init(StationRepository repository) async {
@@ -32,7 +35,7 @@ class StationViewModel extends ChangeNotifier {
     /// Loads the stations from the repository and the favourites from the local file and updates the state with them.
     Future<void> _loadStations() async {
         try {
-            final stations = await _getStations();
+            final stations = await repository.getStations();
             final favourites = await _loadFavourites();
 
             _state = _state.copyWith(
@@ -49,19 +52,6 @@ class StationViewModel extends ChangeNotifier {
             );
             notifyListeners();
         }
-    }
-
-    /// Constructs the list of [Station]s from the repository, by fetching their [StationInfo] and [StationStatus] and
-    /// combining them into each [Station] object.
-    Future<List<Station>> _getStations() async {
-        final infoList = await repository.fetchStationInfo();
-        final statusList = await repository.fetchStationStatus();
-        final statusById = {for (final s in statusList) s.stationId : s};
-
-        return infoList
-            .where((info) => statusById.containsKey(info.stationId))
-            .map((info) => Station(info: info, status: statusById[info.stationId]!))
-            .toList();
     }
 
     /// Gets the expected location of the favourites file.

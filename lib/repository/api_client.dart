@@ -6,8 +6,10 @@ class ApiClient {
 
     static final ApiClient _instance = ApiClient._();
 
+    /// Public factory, returning the singleton instance of [ApiClient].
     factory ApiClient() => _instance;
 
+    /// Private constructor.
     ApiClient._();
 
     /// Makes a GET request to [rootUrl]'s [endpoint]. If an error status code is given on the response, an [Exception]
