@@ -93,7 +93,6 @@ class StationCard extends StatelessWidget {
                                 ],
                             ),
                         )
-
                     ],
                 )
             )
