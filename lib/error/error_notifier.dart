@@ -12,8 +12,8 @@ class ErrorNotifier extends ChangeNotifier implements ErrorSink {
     factory ErrorNotifier() => _instance;
 
     @override
-    void reportError(AppError error) {
-        _errorList.add(error);
+    void reportError({String? message, Object? cause, StackTrace? stackTrace}) {
+        _errorList.add(AppError(message: message, cause: cause, stackTrace: stackTrace));
         notifyListeners();
     }
 

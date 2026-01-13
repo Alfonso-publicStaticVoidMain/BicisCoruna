@@ -31,11 +31,11 @@ class FavouritesRepository {
             return _parseCsvFileContents(contents);
         }
         catch (exception, stackTrace) {
-            errorSink.reportError(AppError(
+            errorSink.reportError(
                 message: "Error loading favourites: ${exception.toString()}",
                 cause: exception,
                 stackTrace: stackTrace
-            ));
+            );
             return {};
         }
     }
@@ -47,14 +47,13 @@ class FavouritesRepository {
             await file.writeAsString(favSet.join(','), flush: true);
         }
         catch (exception, stackTrace) {
-            errorSink.reportError(AppError(
+            errorSink.reportError(
                 message: "Error saving favourites: ${exception.toString()}",
                 cause: exception,
                 stackTrace: stackTrace
-            ));
+            );
             return;
-        }  
-
+        }
     }
 
     /// Parses the content of the favourites file into a set containing the ids of the favourite [Station]s.

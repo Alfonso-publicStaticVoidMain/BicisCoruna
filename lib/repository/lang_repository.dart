@@ -28,11 +28,11 @@ class LangRepository {
             }
             return Language.fromString(await file.readAsString());
         } catch (exception, stackTrace) {
-            errorSink.reportError(AppError(
+            errorSink.reportError(
                 message: "Error loading language: ${exception.toString()}",
                 cause: exception,
                 stackTrace: stackTrace
-            ));
+            );
             return null;
         }
     }
@@ -44,11 +44,11 @@ class LangRepository {
             await file.writeAsString(lang.name);
         }
         catch (exception, stackTrace) {
-            errorSink.reportError(AppError(
+            errorSink.reportError(
                 message: "Error saving language: ${exception.toString()}",
                 cause: exception,
                 stackTrace: stackTrace
-            ));
+            );
         }
     }
 

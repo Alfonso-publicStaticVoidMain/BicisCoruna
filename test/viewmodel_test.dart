@@ -1,4 +1,3 @@
-import 'package:biciscoruna/error/error_notifier.dart';
 import 'package:biciscoruna/models/station.dart';
 import 'package:biciscoruna/models/station_info.dart';
 import 'package:biciscoruna/models/station_status.dart';
@@ -6,7 +5,9 @@ import 'package:biciscoruna/viewmodel/station_view_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:biciscoruna/viewmodel/station_viewmodel.dart';
 
-import 'fake_repository.dart';
+import 'test_utils/console_log.dart';
+import 'test_utils/fake_fav_repository.dart';
+import 'test_utils/fake_repository.dart';
 
 Station stationBuilder({
     required int id,
@@ -45,6 +46,8 @@ StationViewModel fakeViewModelBuilder({
     String error = ""
 }) => StationViewModel(
     FakeRepository(stations),
+    FakeFavRepository(favourites),
+    ConsoleLog(),
     StationViewState(
         stations: stations,
         favourites: favourites,
@@ -52,8 +55,7 @@ StationViewModel fakeViewModelBuilder({
         showOnlyFavourites: showOnlyFavourites,
         expandedStationId: expandedStationId,
         isLoading: isLoading
-    ),
-    ErrorNotifier()
+    )
 );
 
 Future<void> main() async {

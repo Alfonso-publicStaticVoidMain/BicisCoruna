@@ -35,11 +35,11 @@ class StationRepository {
                 .where((stationInfo) => stationInfo.capacity > 0)
                 .toList();
         } catch (exception, stackTrace) {
-            errorSink.reportError(AppError(
+            errorSink.reportError(
                 message: "Error reading Station Info ${exception.toString()}",
                 cause: exception,
                 stackTrace: stackTrace
-            ));
+            );
             return [];
         }
     }
@@ -54,11 +54,11 @@ class StationRepository {
                 .map((stationStatus) => StationStatus.fromJson(stationStatus))
                 .toList();
         } catch (exception, stackTrace) {
-            errorSink.reportError(AppError(
+            errorSink.reportError(
                 message: "Error reading Station Status ${exception.toString()}",
                 cause: exception,
                 stackTrace: stackTrace
-            ));
+            );
             return [];
         }
     }

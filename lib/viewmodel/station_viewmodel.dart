@@ -1,23 +1,20 @@
 import 'dart:async';
-import 'dart:io';
-import 'package:biciscoruna/error/app_error.dart';
 import 'package:biciscoruna/error/error_sink.dart';
 import 'package:biciscoruna/models/station_status.dart';
 import 'package:biciscoruna/repository/favourites_repository.dart';
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 
 import 'station_view_state.dart';
 import '../models/station.dart';
 import '../repository/station_repository.dart';
 
 class StationViewModel extends ChangeNotifier {
+    StationViewState _state = StationViewState.initial();
+    StationViewState get state => _state;
+
     final StationRepository repository;
     final FavouritesRepository favsRepository;
     final ErrorSink errorSink;
-
-    StationViewState _state = StationViewState.initial();
-    StationViewState get state => _state;
 
     Timer? _pollingTimer;
     Timer? _debounceTimer;
@@ -26,7 +23,7 @@ class StationViewModel extends ChangeNotifier {
     StationViewModel._(this.repository, this.favsRepository, this.errorSink);
 
     @visibleForTesting
-    StationViewModel(this.repository, this.favsRepository, this._state, this.errorSink);
+    StationViewModel(this.repository, this.favsRepository, this.errorSink, this._state);
 
     /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository] and
     /// starting the auto-refresh of their state.
@@ -37,32 +34,28 @@ class StationViewModel extends ChangeNotifier {
     ) async {
         final svm = StationViewModel._(repository, favsRepository, errorSink);
         await svm._loadStations();
+        await svm._loadFavourites();
         svm._startAutoRefresh();
         return svm;
     }
 
     /// Loads the stations from the repository and the favourites from the local file and updates the state with them.
     Future<void> _loadStations() async {
-        try {
-            final stations = await repository.getStations();
-            final favourites = await favsRepository.getFavourites();
+        final stations = await repository.getStations();
+        _state = _state.copyWith(
+            stations: stations,
+            isLoading: false
+        );
+        notifyListeners();
+    }
 
-            _state = _state.copyWith(
-                stations: stations,
-                favourites: favourites,
-                isLoading: false,
-            );
-            notifyListeners();
-        }
-        catch (exception, stackTrace) {
-            _state = _state.copyWith(isLoading: false);
-            notifyListeners();
-            errorSink.reportError(AppError(
-                message: "Error loading Stations: ${exception.toString()}",
-                cause: exception,
-                stackTrace: stackTrace
-            ));
-        }
+    Future<void> _loadFavourites() async {
+        final favourites = await favsRepository.getFavourites();
+        _state = _state.copyWith(
+            favourites: favourites,
+            isLoading: false
+        );
+        notifyListeners();
     }
 
     /// Adds the given station id to the favourites set, and saves it to the local file and the class's [_state].

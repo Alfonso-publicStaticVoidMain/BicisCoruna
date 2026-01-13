@@ -1,16 +1,19 @@
+import 'dart:io';
+
 import 'package:biciscoruna/models/station.dart';
 import 'package:biciscoruna/repository/api_client.dart';
 import 'package:biciscoruna/repository/station_repository.dart';
+import 'console_log.dart';
 
 class FakeRepository extends StationRepository {
     List<Station> fakeStations;
 
-    FakeRepository(this.fakeStations) : super(ApiClient());
+    FakeRepository(this.fakeStations) : super(ApiClient(), ConsoleLog());
 
     @override
-    Future<List<Station>> getStations() async => fakeStations;
-
-    @override
-    Future<void> saveFavourites(Set<String> favs) async { }
+    Future<List<Station>> getStations() async {
+        sleep(Duration(seconds: 1));
+        return fakeStations;
+    }
 
 }

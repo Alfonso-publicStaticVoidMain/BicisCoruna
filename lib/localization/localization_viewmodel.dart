@@ -7,14 +7,13 @@ import 'translations.dart';
 
 class LocalizationViewModel extends ChangeNotifier {
     Language _language;
+    Language get language => _language;
 
-    LangRepository langRepository;
+    final LangRepository langRepository;
+    final ErrorSink errorSink;
 
     /// Private canonical constructor.
-    LocalizationViewModel._(this._language, this.langRepository);
-
-    /// Public getter of the [_language] attribute.
-    Language get language => _language;
+    LocalizationViewModel._(this._language, this.langRepository, this.errorSink);
 
     /// Default language (english).
     static const Language _default = Language.en;
