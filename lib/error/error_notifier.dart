@@ -23,5 +23,5 @@ class ErrorNotifier extends ChangeNotifier implements ErrorSink {
     }
 
     @override
-    AppError? getLastError() => _errorList.last;
+    AppError? getLastError() => _errorList.isEmpty ? null : _errorList.last;
 }
