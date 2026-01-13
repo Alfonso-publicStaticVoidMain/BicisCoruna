@@ -10,4 +10,7 @@ class FakeRepository extends StationRepository {
     @override
     Future<List<Station>> getStations() async => fakeStations;
 
+    @override
+    Future<void> saveFavourites(Set<String> favs) async { }
+
 }

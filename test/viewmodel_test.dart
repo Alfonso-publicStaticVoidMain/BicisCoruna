@@ -1,3 +1,4 @@
+import 'package:biciscoruna/error/error_notifier.dart';
 import 'package:biciscoruna/models/station.dart';
 import 'package:biciscoruna/models/station_info.dart';
 import 'package:biciscoruna/models/station_status.dart';
@@ -50,9 +51,9 @@ StationViewModel fakeViewModelBuilder({
         searchQuery: searchQuery,
         showOnlyFavourites: showOnlyFavourites,
         expandedStationId: expandedStationId,
-        isLoading: isLoading,
-        error: error
-    )
+        isLoading: isLoading
+    ),
+    ErrorNotifier()
 );
 
 Future<void> main() async {
@@ -107,64 +108,64 @@ Future<void> main() async {
     });
 
     group("Toggle fav", () {
-        test("Toggle fav", () {
+        test("Toggle fav", () async {
             StationViewModel vm = fakeViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
-            vm.toggleFavourite("3");
+            await vm.toggleFavourite("3");
             expect(vm.state.favourites, <String>{"0", "1", "3"});
         });
 
-        test("Toggle fav 2 times", () {
+        test("Toggle fav 2 times", () async {
             StationViewModel vm = fakeViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
-            vm.toggleFavourite("2");
-            vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
             expect(vm.state.favourites, <String>{"0", "1"});
         });
 
-        test("Toggle fav 3 times", () {
+        test("Toggle fav 3 times", () async {
             StationViewModel vm = fakeViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
-            vm.toggleFavourite("2");
-            vm.toggleFavourite("2");
-            vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
             expect(vm.state.favourites, <String>{"0", "1", "2"});
         });
 
-        test("Toggle fav 4 times", () {
+        test("Toggle fav 4 times", () async {
             StationViewModel vm = fakeViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
-            vm.toggleFavourite("2");
-            vm.toggleFavourite("2");
-            vm.toggleFavourite("2");
-            vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
+            await vm.toggleFavourite("2");
             expect(vm.state.favourites, <String>{"0", "1"});
         });
 
-        test("Un-toggle fav", () {
+        test("Un-toggle fav", () async {
             StationViewModel vm = fakeViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
-            vm.toggleFavourite("1");
+            await vm.toggleFavourite("1");
             expect(vm.state.favourites, <String>{"0"});
         });
 
-        test("Toggle and un-toggle fav", () {
+        test("Toggle and un-toggle fav", () async {
             StationViewModel vm = fakeViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
-            vm.toggleFavourite("1");
-            vm.toggleFavourite("2");
+            await vm.toggleFavourite("1");
+            await vm.toggleFavourite("2");
             expect(vm.state.favourites, <String>{"0", "2"});
         });
     });
@@ -213,7 +214,5 @@ Future<void> main() async {
         });
 
     });
-
-
 
 }

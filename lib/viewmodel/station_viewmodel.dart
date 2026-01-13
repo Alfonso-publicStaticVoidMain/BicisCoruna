@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:biciscoruna/error/app_error.dart';
+import 'package:biciscoruna/error/error_sink.dart';
 import 'package:biciscoruna/models/station_status.dart';
+import 'package:biciscoruna/repository/favourites_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -10,6 +13,8 @@ import '../repository/station_repository.dart';
 
 class StationViewModel extends ChangeNotifier {
     final StationRepository repository;
+    final FavouritesRepository favsRepository;
+    final ErrorSink errorSink;
 
     StationViewState _state = StationViewState.initial();
     StationViewState get state => _state;
@@ -18,15 +23,19 @@ class StationViewModel extends ChangeNotifier {
     Timer? _debounceTimer;
 
     /// Private canonical constructor.
-    StationViewModel._(this.repository);
+    StationViewModel._(this.repository, this.favsRepository, this.errorSink);
 
     @visibleForTesting
-    StationViewModel(this.repository, this._state);
+    StationViewModel(this.repository, this.favsRepository, this._state, this.errorSink);
 
     /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository] and
     /// starting the auto-refresh of their state.
-    static Future<StationViewModel> init(StationRepository repository) async {
-        final svm = StationViewModel._(repository);
+    static Future<StationViewModel> init(
+        StationRepository repository,
+        FavouritesRepository favsRepository,
+        ErrorSink errorSink
+    ) async {
+        final svm = StationViewModel._(repository, favsRepository, errorSink);
         await svm._loadStations();
         svm._startAutoRefresh();
         return svm;
@@ -36,7 +45,7 @@ class StationViewModel extends ChangeNotifier {
     Future<void> _loadStations() async {
         try {
             final stations = await repository.getStations();
-            final favourites = await _loadFavourites();
+            final favourites = await favsRepository.getFavourites();
 
             _state = _state.copyWith(
                 stations: stations,
@@ -45,48 +54,15 @@ class StationViewModel extends ChangeNotifier {
             );
             notifyListeners();
         }
-        catch (e) {
-            _state = _state.copyWith(
-                isLoading: false,
-                error: e.toString(),
-            );
+        catch (exception, stackTrace) {
+            _state = _state.copyWith(isLoading: false);
             notifyListeners();
+            errorSink.reportError(AppError(
+                message: "Error loading Stations: ${exception.toString()}",
+                cause: exception,
+                stackTrace: stackTrace
+            ));
         }
-    }
-
-    /// Gets the expected location of the favourites file.
-    Future<File> _favouritesFile() async {
-        final Directory dir = await getApplicationDocumentsDirectory();
-        return File('${dir.path}/favourites.csv');
-    }
-
-    /// Parses the content of the favourites file into a set containing the ids of the favourite [Station]s.
-    Set<String> _parseCsvFileContents(String fileContents) {
-        if (fileContents.trim().isEmpty) return {};
-        return fileContents
-            .split(',')
-            .map((e) => e.trim())
-            .where((e) => e.isNotEmpty)
-            .toSet();
-    }
-
-    /// Gets the parsed contents of the favourites file, if present. Otherwise, initializes a new empty file and
-    /// returns an empty set.
-    Future<Set<String>> _loadFavourites() async {
-        final File file = await _favouritesFile();
-        if (!await file.exists()) {
-            await file.create(recursive: true);
-            await file.writeAsString("");
-            return <String>{};
-        }
-        final String contents = await file.readAsString();
-        return _parseCsvFileContents(contents);
-    }
-
-    /// Saves the given set of strings to the local file storing the favourite ids.
-    Future<void> _saveFavourites(Set<String> favSet) async {
-        final File file = await _favouritesFile();
-        await file.writeAsString(favSet.join(','), flush: true);
     }
 
     /// Adds the given station id to the favourites set, and saves it to the local file and the class's [_state].
@@ -96,11 +72,7 @@ class StationViewModel extends ChangeNotifier {
         if (newFavourites.contains(stationId)) { newFavourites.remove(stationId); }
         else { newFavourites.add(stationId); }
 
-        try { await _saveFavourites(newFavourites); }
-        catch (e) {
-            _state = _state.copyWith(error: 'Failed to save favourites: ${e.toString()}');
-            return;
-        }
+        await favsRepository.saveFavourites(newFavourites);
 
         _state = _state.copyWith(favourites: newFavourites);
         notifyListeners();
@@ -114,9 +86,7 @@ class StationViewModel extends ChangeNotifier {
 
     /// Same as [_setSearchQuery], but accessible for testing.
     @visibleForTesting
-    void setSearchQueryOnlyForTesting(String query) {
-        _setSearchQuery(query);
-    }
+    void setSearchQueryOnlyForTesting(String query) => _setSearchQuery(query);
 
     /// Sets a timer to wait a given [duration] (default of 350 ms) and then call the [_setSearchQuery] on the given
     /// query. Cancels a previous timer if active.
@@ -179,9 +149,6 @@ class StationViewModel extends ChangeNotifier {
         );
         notifyListeners();
     }
-
-    /// Sets the error of the [_state] to null.
-    void resetError() => _state = _state.copyWith(error: null);
 
     /// Cancels and sets to null the [_pollingTimer] and [_debounceTimer] attributes as well as calling the parent
     /// [dispose] method.

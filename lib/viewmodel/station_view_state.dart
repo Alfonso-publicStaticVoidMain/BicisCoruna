@@ -7,7 +7,6 @@ class StationViewState {
     final bool showOnlyFavourites;
     final String expandedStationId;
     final bool isLoading;
-    final String? error;
 
     const StationViewState({
         required this.stations,
@@ -15,8 +14,7 @@ class StationViewState {
         required this.searchQuery,
         required this.showOnlyFavourites,
         required this.expandedStationId,
-        required this.isLoading,
-        required this.error,
+        required this.isLoading
     });
 
     factory StationViewState.initial() => const StationViewState(
@@ -25,8 +23,7 @@ class StationViewState {
         searchQuery: "",
         showOnlyFavourites: false,
         expandedStationId: "",
-        isLoading: true,
-        error: null,
+        isLoading: true
     );
 
     StationViewState copyWith({
@@ -35,18 +32,14 @@ class StationViewState {
         String? searchQuery,
         bool? showOnlyFavourites,
         String? expandedStationId,
-        bool? isLoading,
-        String? error,
-    }) {
-        return StationViewState(
-            stations: stations ?? this.stations,
-            favourites: favourites ?? this.favourites,
-            searchQuery: searchQuery ?? this.searchQuery,
-            showOnlyFavourites: showOnlyFavourites ?? this.showOnlyFavourites,
-            expandedStationId: expandedStationId ?? this.expandedStationId,
-            isLoading: isLoading ?? this.isLoading,
-            error: error,
-        );
-    }
+        bool? isLoading
+    }) => StationViewState(
+        stations: stations ?? this.stations,
+        favourites: favourites ?? this.favourites,
+        searchQuery: searchQuery ?? this.searchQuery,
+        showOnlyFavourites: showOnlyFavourites ?? this.showOnlyFavourites,
+        expandedStationId: expandedStationId ?? this.expandedStationId,
+        isLoading: isLoading ?? this.isLoading
+    );
 
 }

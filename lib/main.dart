@@ -1,3 +1,6 @@
+import 'package:biciscoruna/error/error_notifier.dart';
+import 'package:biciscoruna/error/error_sink.dart';
+import 'package:biciscoruna/repository/favourites_repository.dart';
 import 'package:flutter/material.dart';
 import 'localization/localization_viewmodel.dart';
 import 'repository/api_client.dart';
@@ -8,8 +11,15 @@ import 'view/station_list_view.dart';
 void main() async {
     WidgetsFlutterBinding.ensureInitialized();
 
-    final StationViewModel viewModel = await StationViewModel.init(StationRepository(ApiClient()));
-    final LocalizationViewModel langViewModel = await LocalizationViewModel.init();
+    ErrorSink errorNotifier = ErrorNotifier();
+
+    final StationViewModel viewModel = await StationViewModel.init(
+        StationRepository(ApiClient(), errorNotifier),
+        FavouritesRepository("/favourites.csv", errorNotifier),
+        errorNotifier
+    );
+
+    final LocalizationViewModel langViewModel = await LocalizationViewModel.init(errorNotifier);
 
     runApp(MyApp(vm: viewModel, lang: langViewModel));
 }

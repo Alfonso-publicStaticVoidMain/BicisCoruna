@@ -1,3 +1,4 @@
+import 'package:biciscoruna/error/app_error.dart';
 import 'package:flutter/material.dart';
 
 import '../localization/lang_key.dart';
@@ -24,7 +25,7 @@ class StationListView extends StatelessWidget {
             animation: Listenable.merge([vm, lang]),
             builder: (_, __) {
                 final state = vm.state;
-                String? error = state.error;
+                AppError? error = vm.errorSink.getLastError();
 
                 if (state.isLoading) return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
@@ -62,7 +63,7 @@ class StationListView extends StatelessWidget {
                     ),
                     body: Column(
                         children: [
-                            if (error != null && error.isNotEmpty) ErrorBox(error: error),
+                            if (error != null) ErrorBox(error: error.message ?? ""),
                             Expanded(
                                 child: ListView(
                                     children: vm.filteredStations.map((station) =>

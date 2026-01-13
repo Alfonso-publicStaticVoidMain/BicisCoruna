@@ -3,21 +3,25 @@ import 'app_error.dart';
 import 'error_sink.dart';
 
 class ErrorNotifier extends ChangeNotifier implements ErrorSink {
-    AppError? _error;
-    AppError? get error => _error;
+    final List<AppError> _errorList = [];
 
-    String? get errorMessage => _error?.message;
-    Object? get errorCause => _error?.cause;
-    StackTrace? get errorStackTrace => _error?.stackTrace;
+    static final ErrorNotifier _instance = ErrorNotifier._();
+
+    ErrorNotifier._();
+
+    factory ErrorNotifier() => _instance;
 
     @override
     void reportError(AppError error) {
-        _error = error;
+        _errorList.add(error);
         notifyListeners();
     }
 
     void clear() {
-        _error = null;
+        _errorList.clear();
         notifyListeners();
     }
+
+    @override
+    AppError? getLastError() => _errorList.last;
 }
