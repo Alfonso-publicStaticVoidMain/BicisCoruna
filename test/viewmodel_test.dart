@@ -13,8 +13,25 @@ Station stationBuilder({
     required int capacity,
     required int bikesAvailable
 }) => Station(
-    info: StationInfo(stationId: id.toString(), name: name, lat: 0, lon: 0, capacity: capacity, isChargingStation: true),
-    status: StationStatus(stationId: id.toString(), bikesAvailable: bikesAvailable, docksAvailable: capacity - bikesAvailable, docksDisabled: 0, lastReported: DateTime.now(), isInstalled: true, isRenting: true, isReturning: true, vehicleTypesAvailable: [])
+    info: StationInfo(
+        stationId: id.toString(),
+        name: name,
+        lat: 0,
+        lon: 0,
+        capacity: capacity,
+        isChargingStation: true
+    ),
+    status: StationStatus(
+        stationId: id.toString(),
+        bikesAvailable: bikesAvailable,
+        docksAvailable: capacity - bikesAvailable,
+        docksDisabled: 0,
+        lastReported: DateTime.now(),
+        isInstalled: true,
+        isRenting: true,
+        isReturning: true,
+        vehicleTypesAvailable: []
+    )
 );
 
 StationViewModel fakeViewModelBuilder({
