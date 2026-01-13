@@ -28,7 +28,7 @@ class StationRepository {
     /// "station_information".
     Future<List<StationInfo>> _fetchStationInfo() async {
         try {
-            final Map<String, dynamic> json = await api.getJson("station_information");
+            final Map<String, dynamic> json = await api.getJson('station_information');
 
             return (json['data']['stations'] as List)
                 .map((stationJson) => StationInfo.fromJson(stationJson))
@@ -48,7 +48,7 @@ class StationRepository {
     /// "station_status".
     Future<List<StationStatus>> fetchStationStatus() async {
         try {
-            final Map<String, dynamic> json = await api.getJson("station_status");
+            final Map<String, dynamic> json = await api.getJson('station_status');
 
             return (json['data']['stations'] as List)
                 .map((stationStatus) => StationStatus.fromJson(stationStatus))
