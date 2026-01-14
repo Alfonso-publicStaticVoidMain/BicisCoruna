@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:biciscoruna/error/error_sink.dart';
 import 'package:path_provider/path_provider.dart';
-
-import '../error/app_error.dart';
 import '../localization/language.dart';
 
 class LangRepository {

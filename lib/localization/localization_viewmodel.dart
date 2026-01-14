@@ -13,7 +13,9 @@ class LocalizationViewModel extends ChangeNotifier {
     final ErrorSink errorSink;
 
     /// Private canonical constructor.
-    LocalizationViewModel._(this._language, this.langRepository, this.errorSink);
+    LocalizationViewModel._(this._language, this.langRepository, this.errorSink) {
+        errorSink.addListener(notifyListeners);
+    }
 
     /// Default language (english).
     static const Language _default = Language.en;

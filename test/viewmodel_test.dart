@@ -38,7 +38,7 @@ Station stationBuilder({
 
 StationViewModel fakeViewModelBuilder({
     List<Station> stations = const [],
-    Set<String> favourites = const <String>{},
+    Set<String> favourites = const {},
     String searchQuery = "",
     bool showOnlyFavourites = false,
     String expandedStationId = "0",

@@ -1,7 +1,8 @@
 import 'package:biciscoruna/error/app_error.dart';
 import 'package:biciscoruna/error/error_sink.dart';
+import 'package:flutter/cupertino.dart';
 
-class ConsoleLog implements ErrorSink {
+class ConsoleLog extends ChangeNotifier implements ErrorSink {
 
     static final ConsoleLog _instance = ConsoleLog._();
 

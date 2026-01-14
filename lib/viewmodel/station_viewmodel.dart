@@ -19,11 +19,14 @@ class StationViewModel extends ChangeNotifier {
     Timer? _pollingTimer;
     Timer? _debounceTimer;
 
-    /// Private canonical constructor.
-    StationViewModel._(this.repository, this.favsRepository, this.errorSink);
+    StationViewModel._(this.repository, this.favsRepository, this.errorSink) {
+        errorSink.addListener(notifyListeners);
+    }
 
     @visibleForTesting
-    StationViewModel(this.repository, this.favsRepository, this.errorSink, this._state);
+    StationViewModel(this.repository, this.favsRepository, this.errorSink, this._state) {
+        errorSink.addListener(notifyListeners);
+    }
 
     /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository] and
     /// starting the auto-refresh of their state.
@@ -39,23 +42,36 @@ class StationViewModel extends ChangeNotifier {
         return svm;
     }
 
-    /// Loads the stations from the repository and the favourites from the local file and updates the state with them.
-    Future<void> _loadStations() async {
-        final stations = await repository.getStations();
+    void _updateState({
+        List<Station>? stations,
+        Set<String>? favourites,
+        String? searchQuery,
+        bool? showOnlyFavourites,
+        String? expandedStationId,
+        bool? isLoading
+    }) {
         _state = _state.copyWith(
             stations: stations,
-            isLoading: false
+            favourites: favourites,
+            searchQuery: searchQuery,
+            showOnlyFavourites: showOnlyFavourites,
+            expandedStationId: expandedStationId,
+            isLoading: isLoading
         );
         notifyListeners();
     }
 
+    /// Loads the stations from the repository and the favourites from the local file and updates the state with them.
+    Future<void> _loadStations() async {
+        _updateState(isLoading: true);
+        final stations = await repository.getStations();
+        _updateState(stations: stations, isLoading: false);
+    }
+
     Future<void> _loadFavourites() async {
+        _updateState(isLoading: true);
         final favourites = await favsRepository.getFavourites();
-        _state = _state.copyWith(
-            favourites: favourites,
-            isLoading: false
-        );
-        notifyListeners();
+        _updateState(favourites: favourites, isLoading: false);
     }
 
     /// Adds the given station id to the favourites set, and saves it to the local file and the class's [_state].
@@ -67,15 +83,11 @@ class StationViewModel extends ChangeNotifier {
 
         await favsRepository.saveFavourites(newFavourites);
 
-        _state = _state.copyWith(favourites: newFavourites);
-        notifyListeners();
+        _updateState(favourites: newFavourites);
     }
 
     /// Sets the [_state] to contain the given search query.
-    void _setSearchQuery(String query) {
-        _state = _state.copyWith(searchQuery: query, expandedStationId: "");
-        notifyListeners();
-    }
+    void _setSearchQuery(String query) => _updateState(searchQuery: query, expandedStationId: "");
 
     /// Same as [_setSearchQuery], but accessible for testing.
     @visibleForTesting
@@ -89,16 +101,12 @@ class StationViewModel extends ChangeNotifier {
     }
 
     /// Toggles the "show only favourite stations" mode on and off. Also sets the [expandedStationId] to "".
-    void toggleOnlyFavourites() {
-        _state = _state.copyWith(showOnlyFavourites: !_state.showOnlyFavourites, expandedStationId: "");
-        notifyListeners();
-    }
+    void toggleOnlyFavourites() => _updateState(showOnlyFavourites: !_state.showOnlyFavourites, expandedStationId: "");
 
     /// Changes the [expandedStationId] to the given [stationId], or to null if it already was that id.
-    void toggleExpanded(String stationId) {
-        _state = _state.copyWith(expandedStationId: _state.expandedStationId == stationId ? "" : stationId);
-        notifyListeners();
-    }
+    void toggleExpanded(String stationId) =>
+        _updateState(expandedStationId: _state.expandedStationId == stationId ? "" : stationId);
+
 
     /// Gets the [Station]s filtered by the query and favourites (if applicable).
     ///
@@ -136,11 +144,12 @@ class StationViewModel extends ChangeNotifier {
             for (final status in await repository.fetchStationStatus()) status.stationId : status
         };
 
-        _state = _state.copyWith(stations: _state.stations
-            .map((station) => statusById[station.id] != null ? station.withStatus(statusById[station.id]!) : station)
-            .toList()
+        _updateState(
+            stations: _state.stations
+                .map((station) => statusById[station.id] != null ? station.withStatus(statusById[station.id]!) : station)
+                .toList(),
+            isLoading: false
         );
-        notifyListeners();
     }
 
     /// Cancels and sets to null the [_pollingTimer] and [_debounceTimer] attributes as well as calling the parent

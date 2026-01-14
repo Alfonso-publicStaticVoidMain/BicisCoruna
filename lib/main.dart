@@ -1,10 +1,10 @@
 import 'package:biciscoruna/error/error_notifier.dart';
 import 'package:biciscoruna/error/error_sink.dart';
 import 'package:biciscoruna/repository/favourites_repository.dart';
+import 'package:biciscoruna/repository/https_api_client.dart';
 import 'package:biciscoruna/repository/lang_repository.dart';
 import 'package:flutter/material.dart';
 import 'localization/localization_viewmodel.dart';
-import 'repository/api_client.dart';
 import 'repository/station_repository.dart';
 import 'viewmodel/station_viewmodel.dart';
 import 'view/station_list_view.dart';
@@ -15,7 +15,7 @@ void main() async {
     ErrorSink errorNotifier = ErrorNotifier();
 
     final viewModel = await StationViewModel.init(
-        StationRepository(ApiClient(), errorNotifier),
+        StationRepository(HttpApiClient(), errorNotifier),
         FavouritesRepository("/favourites.csv", errorNotifier),
         errorNotifier
     );
