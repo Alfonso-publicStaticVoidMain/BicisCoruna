@@ -1,4 +1,8 @@
+import 'package:biciscoruna/repository/station_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_utils/console_log.dart';
+import 'test_utils/fake_api_client.dart';
 
 Future<void> main() async {
 
@@ -25,6 +29,7 @@ Future<void> main() async {
                 ]
             }
         },
+
         'station_status' : {
             'data': {
                 'stations': [
@@ -43,5 +48,18 @@ Future<void> main() async {
             }
         }
     };
+
+    final fakeApiClient = FakeApiClient(endpointMapper);
+    final stationRepository = StationRepository(fakeApiClient, ConsoleLog());
+
+    group("???", () {
+        test("Merging in the repo ignores stations without status", () async {
+            final stations = await stationRepository.getStations();
+            expect(stations.length, 1);
+            expect(stations.first.id, "1");
+        });
+    });
+
+    // TODO: Update ApiClient and HttpClient on google docs
 
 }

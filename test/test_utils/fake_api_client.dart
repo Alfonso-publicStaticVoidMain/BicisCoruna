@@ -4,7 +4,7 @@ import 'package:biciscoruna/repository/api_client.dart';
 
 class FakeApiClient extends ApiClient {
 
-    Map<String, String> endpointMapper;
+    Map<String, Map<String, dynamic>> endpointMapper;
 
     FakeApiClient(this.endpointMapper);
 
@@ -12,6 +12,6 @@ class FakeApiClient extends ApiClient {
     Future<Map<String, dynamic>> getJson(
         String endpoint,
         {Duration duration = const Duration(seconds: 1)}
-    ) => json.decode(endpointMapper[endpoint]!);
+    ) async => endpointMapper[endpoint]!;
 
 }
