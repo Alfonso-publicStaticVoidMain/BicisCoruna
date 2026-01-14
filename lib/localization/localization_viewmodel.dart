@@ -17,6 +17,9 @@ class LocalizationViewModel extends ChangeNotifier {
         errorSink.addListener(notifyListeners);
     }
 
+    @visibleForTesting
+    LocalizationViewModel(this._language, this.langRepository, this.errorSink);
+
     /// Default language (english).
     static const Language _default = Language.en;
 

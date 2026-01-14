@@ -1,5 +1,4 @@
 import 'package:biciscoruna/repository/favourites_repository.dart';
-
 import 'console_log.dart';
 
 class FakeFavRepository extends FavouritesRepository {

@@ -1,6 +1,4 @@
-import 'package:biciscoruna/error/app_error.dart';
-import 'package:biciscoruna/error/error_sink.dart';
-
+import '../error/error_sink.dart';
 import '../models/station.dart';
 import '../models/station_info.dart';
 import '../models/station_status.dart';

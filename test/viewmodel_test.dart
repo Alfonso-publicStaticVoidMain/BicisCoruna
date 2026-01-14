@@ -1,62 +1,7 @@
-import 'package:biciscoruna/models/station.dart';
-import 'package:biciscoruna/models/station_info.dart';
-import 'package:biciscoruna/models/station_status.dart';
-import 'package:biciscoruna/viewmodel/station_view_state.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:biciscoruna/models/station.dart';
 import 'package:biciscoruna/viewmodel/station_viewmodel.dart';
-
-import 'test_utils/console_log.dart';
-import 'test_utils/fake_fav_repository.dart';
-import 'test_utils/fake_repository.dart';
-
-Station stationBuilder({
-    required int id,
-    required String name,
-    required int capacity,
-    required int bikesAvailable
-}) => Station(
-    info: StationInfo(
-        stationId: id.toString(),
-        name: name,
-        lat: 0,
-        lon: 0,
-        capacity: capacity,
-        isChargingStation: true
-    ),
-    status: StationStatus(
-        stationId: id.toString(),
-        bikesAvailable: bikesAvailable,
-        docksAvailable: capacity - bikesAvailable,
-        docksDisabled: 0,
-        lastReported: DateTime.now(),
-        isInstalled: true,
-        isRenting: true,
-        isReturning: true,
-        vehicleTypesAvailable: []
-    )
-);
-
-StationViewModel fakeViewModelBuilder({
-    List<Station> stations = const [],
-    Set<String> favourites = const {},
-    String searchQuery = "",
-    bool showOnlyFavourites = false,
-    String expandedStationId = "0",
-    bool isLoading = false,
-    String error = ""
-}) => StationViewModel(
-    FakeRepository(stations),
-    FakeFavRepository(favourites),
-    ConsoleLog(),
-    StationViewState(
-        stations: stations,
-        favourites: favourites,
-        searchQuery: searchQuery,
-        showOnlyFavourites: showOnlyFavourites,
-        expandedStationId: expandedStationId,
-        isLoading: isLoading
-    )
-);
+import 'test_utils/factories.dart';
 
 Future<void> main() async {
 
@@ -116,7 +61,7 @@ Future<void> main() async {
                 favourites: favIds0_1,
             );
             await vm.toggleFavourite("3");
-            expect(vm.state.favourites, <String>{"0", "1", "3"});
+            expect(vm.state.favourites, {"0", "1", "3"});
         });
 
         test("Toggle fav 2 times", () async {
@@ -126,7 +71,7 @@ Future<void> main() async {
             );
             await vm.toggleFavourite("2");
             await vm.toggleFavourite("2");
-            expect(vm.state.favourites, <String>{"0", "1"});
+            expect(vm.state.favourites, {"0", "1"});
         });
 
         test("Toggle fav 3 times", () async {
@@ -137,7 +82,7 @@ Future<void> main() async {
             await vm.toggleFavourite("2");
             await vm.toggleFavourite("2");
             await vm.toggleFavourite("2");
-            expect(vm.state.favourites, <String>{"0", "1", "2"});
+            expect(vm.state.favourites, {"0", "1", "2"});
         });
 
         test("Toggle fav 4 times", () async {
@@ -149,7 +94,7 @@ Future<void> main() async {
             await vm.toggleFavourite("2");
             await vm.toggleFavourite("2");
             await vm.toggleFavourite("2");
-            expect(vm.state.favourites, <String>{"0", "1"});
+            expect(vm.state.favourites, {"0", "1"});
         });
 
         test("Un-toggle fav", () async {
@@ -158,7 +103,7 @@ Future<void> main() async {
                 favourites: favIds0_1,
             );
             await vm.toggleFavourite("1");
-            expect(vm.state.favourites, <String>{"0"});
+            expect(vm.state.favourites, {"0"});
         });
 
         test("Toggle and un-toggle fav", () async {
@@ -168,7 +113,7 @@ Future<void> main() async {
             );
             await vm.toggleFavourite("1");
             await vm.toggleFavourite("2");
-            expect(vm.state.favourites, <String>{"0", "2"});
+            expect(vm.state.favourites, {"0", "2"});
         });
     });
 

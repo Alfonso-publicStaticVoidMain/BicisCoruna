@@ -16,14 +16,14 @@ Future<void> main() async {
                 'is_charging_station' : true
             };
 
-            final StationInfo si = StationInfo.fromJson(stationInfoJson);
-            expect('0', si.stationId);
-            expect('Estación ficticia', si.name);
-            expect(0.0, si.lat);
-            expect(0.0, si.lon);
-            expect('Calle A', si.address);
-            expect(20, si.capacity);
-            expect(true, si.isChargingStation);
+            final StationInfo info = StationInfo.fromJson(stationInfoJson);
+            expect('0', info.stationId);
+            expect('Estación ficticia', info.name);
+            expect(0.0, info.lat);
+            expect(0.0, info.lon);
+            expect('Calle A', info.address);
+            expect(20, info.capacity);
+            expect(true, info.isChargingStation);
         });
 
         test("Parsing malformed Station Info", () {
@@ -67,25 +67,25 @@ Future<void> main() async {
                 'is_renting': true,
                 'is_returning': false,
                 'vehicle_types_available': [
-                    {
-                        'vehicle_type_id': 'bike',
-                        'count': 5,
-                    }
+                {
+                    'vehicle_type_id': 'bike',
+                    'count': 5,
+                }
                 ],
             };
 
-            final StationStatus ss = StationStatus.fromJson(stationStatusJson);
+            final StationStatus status = StationStatus.fromJson(stationStatusJson);
 
-            expect(ss.stationId, '0');
-            expect(ss.bikesAvailable, 5);
-            expect(ss.docksAvailable, 10);
-            expect(ss.docksDisabled, 2);
-            expect(ss.isInstalled, true);
-            expect(ss.isRenting, true);
-            expect(ss.isReturning, false);
-            expect(ss.vehicleTypesAvailable.length, 1);
-            expect(ss.vehicleTypesAvailable.first.vehicleTypeId, 'bike');
-            expect(ss.vehicleTypesAvailable.first.count, 5);
+            expect(status.stationId, '0');
+            expect(status.bikesAvailable, 5);
+            expect(status.docksAvailable, 10);
+            expect(status.docksDisabled, 2);
+            expect(status.isInstalled, true);
+            expect(status.isRenting, true);
+            expect(status.isReturning, false);
+            expect(status.vehicleTypesAvailable.length, 1);
+            expect(status.vehicleTypesAvailable.first.vehicleTypeId, 'bike');
+            expect(status.vehicleTypesAvailable.first.count, 5);
         });
 
         test("Parsing malformed Station Status (wrong station_id type)", () {

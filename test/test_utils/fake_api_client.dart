@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:biciscoruna/repository/api_client.dart';
 
 class FakeApiClient extends ApiClient {
