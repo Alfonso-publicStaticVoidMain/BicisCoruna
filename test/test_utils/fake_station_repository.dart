@@ -10,9 +10,5 @@ class FakeStationRepository extends StationRepository {
     FakeStationRepository(this.fakeStations) : super(HttpApiClient(), ConsoleLog());
 
     @override
-    Future<List<Station>> getStations() async {
-        sleep(Duration(seconds: 1));
-        return fakeStations;
-    }
-
+    Future<List<Station>> getStations() async => fakeStations;
 }

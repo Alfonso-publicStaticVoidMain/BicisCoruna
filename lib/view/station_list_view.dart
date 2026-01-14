@@ -55,6 +55,7 @@ class StationListView extends StatelessWidget {
                         actions: [
                             LanguageSelectorButton(lang: lang),
                             IconButton(
+                                key: Key("showOnlyFavourites"),
                                 icon: UiUtils.favouriteIcon(state.showOnlyFavourites),
                                 onPressed: vm.toggleOnlyFavourites,
                                 color: Colors.white

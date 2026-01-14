@@ -38,7 +38,7 @@ Station stationBuilder({
     )
 );
 
-StationViewModel fakeViewModelBuilder({
+StationViewModel fakeStationViewModelBuilder({
     List<Station> stations = const [],
     Set<String> favourites = const {},
     String searchQuery = "",

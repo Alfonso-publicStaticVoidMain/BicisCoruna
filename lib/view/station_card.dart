@@ -45,6 +45,7 @@ class StationCard extends StatelessWidget {
                             title: Text(station.name),
                             subtitle: Text(station.address ?? ''),
                             trailing: IconButton(
+                                key: Key("fav-${station.id}"),
                                 icon: UiUtils.favouriteIcon(isFavourite, isColored: true),
                                 onPressed: onToggleFavourite
                             )

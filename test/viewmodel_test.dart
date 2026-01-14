@@ -1,21 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:biciscoruna/models/station.dart';
-import 'package:biciscoruna/viewmodel/station_viewmodel.dart';
 import 'test_utils/factories.dart';
 
 Future<void> main() async {
 
-    Station s0 = stationBuilder(id: 0, name: "ABC", capacity: 10, bikesAvailable: 5);
-    Station s1 = stationBuilder(id: 1, name: "CDE", capacity: 20, bikesAvailable: 5);
-    Station s2 = stationBuilder(id: 2, name: "XYZ", capacity: 15, bikesAvailable: 10);
-    Station s3 = stationBuilder(id: 3, name: "AB", capacity: 1, bikesAvailable: 1);
+    final s0 = stationBuilder(id: 0, name: "ABC", capacity: 10, bikesAvailable: 5);
+    final s1 = stationBuilder(id: 1, name: "CDE", capacity: 20, bikesAvailable: 5);
+    final s2 = stationBuilder(id: 2, name: "XYZ", capacity: 15, bikesAvailable: 10);
+    final s3 = stationBuilder(id: 3, name: "AB", capacity: 1, bikesAvailable: 1);
 
-    List<Station> fakeStations = [s0, s1, s2, s3];
-    Set<String> favIds0_1 = {"0", "1"};
+    final fakeStations = [s0, s1, s2, s3];
+    final favIds0_1 = {"0", "1"};
 
     group("Filtering", () {
         test("Filter by favs", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 showOnlyFavourites: true
@@ -24,7 +22,7 @@ Future<void> main() async {
         });
 
         test("Filter by query", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 showOnlyFavourites: false,
@@ -34,7 +32,7 @@ Future<void> main() async {
         });
 
         test("Filter by query and favs", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 showOnlyFavourites: true,
@@ -44,7 +42,7 @@ Future<void> main() async {
         });
 
         test("Filter by query and favs 2: Electric Boogaloo", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 showOnlyFavourites: true,
@@ -56,7 +54,7 @@ Future<void> main() async {
 
     group("Toggle fav", () {
         test("Toggle fav", () async {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
@@ -65,7 +63,7 @@ Future<void> main() async {
         });
 
         test("Toggle fav 2 times", () async {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
@@ -75,7 +73,7 @@ Future<void> main() async {
         });
 
         test("Toggle fav 3 times", () async {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
@@ -86,7 +84,7 @@ Future<void> main() async {
         });
 
         test("Toggle fav 4 times", () async {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
@@ -98,7 +96,7 @@ Future<void> main() async {
         });
 
         test("Un-toggle fav", () async {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
@@ -107,7 +105,7 @@ Future<void> main() async {
         });
 
         test("Toggle and un-toggle fav", () async {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
             );
@@ -119,7 +117,7 @@ Future<void> main() async {
 
     group("Expanded id", () {
         test("Toggle expanded sets the expanded id when it was different", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 expandedStationId: "0"
@@ -129,7 +127,7 @@ Future<void> main() async {
         });
 
         test("Toggle expanded sets the expanded id to \"\" when it was the same", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 expandedStationId: "0"
@@ -139,7 +137,7 @@ Future<void> main() async {
         });
 
         test("Toggle show only favs sets expanded id to \"\". Yes, this is intended behaviour", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 expandedStationId: "0"
@@ -150,7 +148,7 @@ Future<void> main() async {
         });
 
         test("Set search query sets expanded id to \"\". Yes, this is intended behaviour", () {
-            StationViewModel vm = fakeViewModelBuilder(
+            final vm = fakeStationViewModelBuilder(
                 stations: fakeStations,
                 favourites: favIds0_1,
                 expandedStationId: "0"

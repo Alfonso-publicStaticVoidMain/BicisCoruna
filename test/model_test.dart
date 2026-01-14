@@ -17,13 +17,14 @@ Future<void> main() async {
             };
 
             final StationInfo info = StationInfo.fromJson(stationInfoJson);
-            expect('0', info.stationId);
-            expect('Estación ficticia', info.name);
-            expect(0.0, info.lat);
-            expect(0.0, info.lon);
-            expect('Calle A', info.address);
-            expect(20, info.capacity);
-            expect(true, info.isChargingStation);
+            expect(info.stationId, '0');
+            expect(info.name, 'Estación ficticia');
+            expect(info.lat, 0.0);
+            expect(info.lon, 0.0);
+            expect(info.address, 'Calle A');
+            expect(info.capacity, 20);
+            expect(info.isChargingStation, true);
+
         });
 
         test("Parsing malformed Station Info", () {
