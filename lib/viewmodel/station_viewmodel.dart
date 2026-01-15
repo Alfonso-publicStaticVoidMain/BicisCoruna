@@ -28,8 +28,8 @@ class StationViewModel extends ChangeNotifier {
         errorSink.addListener(notifyListeners);
     }
 
-    /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository] and
-    /// starting the auto-refresh of their state.
+    /// Creates a new [StationViewModel] and initializes it, loading the [Station]s from the given [repository], the
+    /// favourites from the [favsRepository] and starting the auto-refresh of their state every 15 seconds.
     static Future<StationViewModel> init(
         StationRepository repository,
         FavouritesRepository favsRepository,
@@ -67,6 +67,10 @@ class StationViewModel extends ChangeNotifier {
         final stations = await repository.getStations();
         _updateState(stations: stations, isLoading: false);
     }
+
+    /// Same as [_loadStations], but visible for testing.
+    @visibleForTesting
+    Future<void> loadStations() async => _loadStations();
 
     Future<void> _loadFavourites() async {
         _updateState(isLoading: true);
