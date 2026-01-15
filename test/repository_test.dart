@@ -42,7 +42,7 @@ Future<void> main() async {
             final stations = await stationRepository.getStations();
             expect(3, stations.length);
             expect({'A', 'C', 'D'}, stations.map((station) => station.name).toSet());
-            expect({"1", "3", "4"}, stations.map((station) => station.id).toSet());
+            expect({'1', '3', '4'}, stations.map((station) => station.id).toSet());
         });
 
         test("All stations have the same id on their StationInfo and their StationStatus", () async {

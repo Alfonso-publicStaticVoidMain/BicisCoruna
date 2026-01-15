@@ -20,11 +20,10 @@ Future<void> main() async {
     final s3 = stationBuilder(id: 3, name: "AB", capacity: 1, bikesAvailable: 1);
 
     final fakeStations = [s0, s1, s2, s3];
-    final lvm = fakeLangViewModelBuilder(Language.en);
 
     group("View usage flow test", () {
         final svm = fakeStationViewModelBuilder(stations: fakeStations);
-
+        final lvm = fakeLangViewModelBuilder(Language.en);
         testWidgets("User can search and favourite a station", (tester) async {
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
             await tester.pumpAndSettle();
@@ -35,13 +34,13 @@ Future<void> main() async {
             // Wait until the app starts filtering (350 ms)
             await tester.pump(const Duration(milliseconds: 400));
 
-            // Station s0 is found, with name 'ABC'
+            // Station s0, with name 'ABC', should be found
             expect(find.byKey(const Key('fav-0')), findsOneWidget);
 
-            // Station s2 is not found, with name 'XYZ'
+            // Station s2, with name 'XYZ', should not be found, as it doesn't satisfy the query
             expect(find.byKey(const Key('fav-2')), findsNothing);
 
-            // Station s3 is found, with name 'AB'
+            // Station s3, with name 'AB', should be found
             expect(find.byKey(const Key('fav-3')), findsOneWidget);
 
             // User taps fav button to make s0 a favourite
@@ -52,7 +51,7 @@ Future<void> main() async {
             await tester.tap(find.byKey(const Key('showOnlyFavourites')));
             await tester.pump();
 
-            // Station s0 should still be found.
+            // Station s0 should still be found
             expect(find.byKey(const Key('fav-0')), findsOneWidget);
 
             // Station s3 should no longer be found, since it's not a favourite despite satisfying the query
@@ -62,7 +61,7 @@ Future<void> main() async {
     });
 
     group("Loading and Error state is properly represented", () {
-
+        final lvm = fakeLangViewModelBuilder(Language.en);
         testWidgets("Loading icon appears", (tester) async {
             final svm = fakeStationViewModelBuilder(isLoading: true);
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
@@ -90,13 +89,11 @@ Future<void> main() async {
     });
 
     group("Language testing", () {
-
+        final lvm = fakeLangViewModelBuilder(Language.en);
+        final svm = fakeStationViewModelBuilder();
         testWidgets("User can change the application language", (tester) async {
-            final svm = fakeStationViewModelBuilder();
-            final lvm = fakeLangViewModelBuilder(Language.en);
 
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
-
             await tester.pumpAndSettle();
 
             // Initial language should be English

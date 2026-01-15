@@ -42,6 +42,7 @@ class StationViewModel extends ChangeNotifier {
         return svm;
     }
 
+    /// Updates the state with the new parameters, if present, and also calls [notifyListeners].
     void _updateState({
         List<Station>? stations,
         Set<String>? favourites,
@@ -61,7 +62,7 @@ class StationViewModel extends ChangeNotifier {
         notifyListeners();
     }
 
-    /// Loads the stations from the repository and the favourites from the local file and updates the state with them.
+    /// Loads the [Station]s from the [repository] and updates the state with them.
     Future<void> _loadStations() async {
         _updateState(isLoading: true);
         final stations = await repository.getStations();
@@ -72,6 +73,7 @@ class StationViewModel extends ChangeNotifier {
     @visibleForTesting
     Future<void> loadStations() async => _loadStations();
 
+    /// Loads the favourite ids from the [favsRepository] and updates the state with them.
     Future<void> _loadFavourites() async {
         _updateState(isLoading: true);
         final favourites = await favsRepository.getFavourites();
@@ -82,11 +84,11 @@ class StationViewModel extends ChangeNotifier {
     Future<void> toggleFavourite(String stationId) async {
         final Set<String> newFavourites = Set<String>.from(_state.favourites);
 
-        if (newFavourites.contains(stationId)) { newFavourites.remove(stationId); }
-        else { newFavourites.add(stationId); }
+        newFavourites.contains(stationId)
+            ? newFavourites.remove(stationId)
+            : newFavourites.add(stationId);
 
         await favsRepository.saveFavourites(newFavourites);
-
         _updateState(favourites: newFavourites);
     }
 
