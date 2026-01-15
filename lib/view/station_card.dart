@@ -90,11 +90,11 @@ class StationCard extends StatelessWidget {
                                     Text(
                                         '${lang.t(LangKey.lastUpdated)}: ${station.status.timeUpdated}',
                                         style: Theme.of(context).textTheme.bodySmall,
-                                    ),
-                                ],
-                            ),
+                                    )
+                                ]
+                            )
                         )
-                    ],
+                    ]
                 )
             )
         );
