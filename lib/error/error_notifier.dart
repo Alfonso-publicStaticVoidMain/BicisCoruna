@@ -19,11 +19,23 @@ class ErrorNotifier extends ChangeNotifier implements ErrorSink {
     }
 
     @override
-    AppError? getLastError() => _errorList.isEmpty ? null : _errorList.last;
+    AppError? getLastError() {
+        final activeErrors = _errorList.where((e) => !e.dismissed);
+        return activeErrors.isEmpty ? null : activeErrors.last;
+    }
 
     @override
     void clear() {
         _errorList.clear();
+        notifyListeners();
+    }
+
+    @override
+    void dismiss(AppError error) {
+        final index = _errorList.indexOf(error);
+        if (index == -1) return;
+
+        _errorList[index] = error.dismiss();
         notifyListeners();
     }
 }

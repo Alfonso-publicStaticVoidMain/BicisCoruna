@@ -16,6 +16,7 @@ class Translations {
             LangKey.selectLanguage : "Select language",
             LangKey.copyError : "Copy the error",
             LangKey.errorCopied : "Error copied to clipboard",
+            LangKey.dismiss : "Dismiss",
             LangKey.english : "English",
             LangKey.spanish : "Spanish",
             LangKey.galician : "Galician"
@@ -33,6 +34,7 @@ class Translations {
             LangKey.selectLanguage : "Escoge un idioma",
             LangKey.copyError : "Copia el erro al portapapeles",
             LangKey.errorCopied : "Error copiado al portapapeles",
+            LangKey.dismiss : "Descartar",
             LangKey.english : "Inglés",
             LangKey.spanish : "Español",
             LangKey.galician : "Gallego"
@@ -50,6 +52,7 @@ class Translations {
             LangKey.selectLanguage : "Escolle un idioma",
             LangKey.copyError : "Copia o erro ó portapapeis",
             LangKey.errorCopied : "Erro copiado ó portapapeis",
+            LangKey.dismiss : "Descartar",
             LangKey.english : "Inglés",
             LangKey.spanish : "Español",
             LangKey.galician : "Galego"

@@ -50,7 +50,6 @@ class FavouritesRepository {
                 cause: obj,
                 stackTrace: stackTrace
             );
-            return;
         }
     }
 
@@ -59,8 +58,8 @@ class FavouritesRepository {
         if (fileContents.trim().isEmpty) return {};
         return fileContents
             .split(',')
-            .map((e) => e.trim())
-            .where((e) => e.isNotEmpty)
+            .map((part) => part.trim())
+            .where((part) => part.isNotEmpty)
             .toSet();
     }
 

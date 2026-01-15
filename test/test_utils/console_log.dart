@@ -19,4 +19,7 @@ class ConsoleLog extends ChangeNotifier implements ErrorSink {
     @override
     void clear() { }
 
+    @override
+    void dismiss(AppError error) { }
+
 }

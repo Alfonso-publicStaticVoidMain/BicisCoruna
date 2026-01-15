@@ -4,6 +4,7 @@ import 'package:biciscoruna/models/station_status.dart';
 import 'package:biciscoruna/repository/favourites_repository.dart';
 import 'package:flutter/material.dart';
 
+import '../error/app_error.dart';
 import 'station_view_state.dart';
 import '../models/station.dart';
 import '../repository/station_repository.dart';
@@ -168,5 +169,7 @@ class StationViewModel extends ChangeNotifier {
         _debounceTimer = null;
         super.dispose();
     }
+
+    void dismissError(AppError error) => errorSink.dismiss(error);
 
 }

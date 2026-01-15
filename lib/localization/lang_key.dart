@@ -12,6 +12,7 @@ enum LangKey {
     selectLanguage,
     copyError,
     errorCopied,
+    dismiss,
 
     // Language names
     english,
