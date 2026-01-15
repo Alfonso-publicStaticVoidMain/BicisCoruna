@@ -62,3 +62,26 @@ StationViewModel fakeStationViewModelBuilder({
 
 LocalizationViewModel fakeLangViewModelBuilder(Language lang) =>
     LocalizationViewModel(lang, FakeLangRepository(lang), ConsoleLog());
+
+Map<String, dynamic> infoJsonBuilder(int id, String name) =>
+    {
+        'station_id': id.toString(),
+        'name': name,
+        'lat': 0.0,
+        'lon': 0.0,
+        'capacity': 10,
+        'is_charging_station': false
+    };
+
+Map<String, dynamic> statusJsonBuilder(int id) =>
+    {
+        'station_id': id.toString(),
+        'num_bikes_available': 3,
+        'num_docks_available': 7,
+        'num_docks_disabled': 0,
+        'last_reported': 1,
+        'is_installed': true,
+        'is_renting': true,
+        'is_returning': true,
+        'vehicle_types_available': []
+    };

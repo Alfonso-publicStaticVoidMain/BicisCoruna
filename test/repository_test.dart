@@ -3,6 +3,7 @@ import 'package:biciscoruna/repository/station_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'test_utils/console_log.dart';
+import 'test_utils/factories.dart';
 import 'test_utils/fake_api_client.dart';
 
 Future<void> main() async {
@@ -12,22 +13,11 @@ Future<void> main() async {
             'station_information' : {
                 'data': {
                     'stations': [
-                    {
-                        'station_id': '1',
-                        'name': 'A',
-                        'lat': 0.0,
-                        'lon': 0.0,
-                        'capacity': 10,
-                        'is_charging_station': false
-                    },
-                    {
-                        'station_id': '2',
-                        'name': 'B',
-                        'lat': 0.0,
-                        'lon': 0.0,
-                        'capacity': 10,
-                        'is_charging_station': false
-                    }
+                        infoJsonBuilder(1, 'A'),
+                        infoJsonBuilder(2, 'B'),
+                        infoJsonBuilder(3, 'C'),
+                        infoJsonBuilder(4, 'D'),
+                        infoJsonBuilder(5, 'E')
                     ]
                 }
             },
@@ -35,28 +25,11 @@ Future<void> main() async {
             'station_status' : {
                 'data': {
                     'stations': [
-                    {
-                        'station_id': '1',
-                        'num_bikes_available': 3,
-                        'num_docks_available': 7,
-                        'num_docks_disabled': 0,
-                        'last_reported': 1,
-                        'is_installed': true,
-                        'is_renting': true,
-                        'is_returning': true,
-                        'vehicle_types_available': []
-                    },
-                    {
-                        'station_id': '3',
-                        'num_bikes_available': 2,
-                        'num_docks_available': 8,
-                        'num_docks_disabled': 0,
-                        'last_reported': 1,
-                        'is_installed': true,
-                        'is_renting': true,
-                        'is_returning': true,
-                        'vehicle_types_available': []
-                    }
+                        statusJsonBuilder(1),
+                        statusJsonBuilder(3),
+                        statusJsonBuilder(4),
+                        statusJsonBuilder(6),
+                        statusJsonBuilder(7)
                     ]
                 }
             }
@@ -67,8 +40,9 @@ Future<void> main() async {
 
         test("Merging in the repo ignores infos without status and statuses without info", () async {
             final stations = await stationRepository.getStations();
-            expect(stations.length, 1);
-            expect(stations.first.id, "1");
+            expect(3, stations.length);
+            expect({'A', 'C', 'D'}, stations.map((station) => station.name).toSet());
+            expect({"1", "3", "4"}, stations.map((station) => station.id).toSet());
         });
 
         test("All stations have the same id on their StationInfo and their StationStatus", () async {
