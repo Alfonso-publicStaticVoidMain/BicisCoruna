@@ -64,7 +64,7 @@ class StationListView extends StatelessWidget {
                     ),
                     body: Column(
                         children: [
-                            if (error != null) ErrorBox(error: error.message ?? ""),
+                            if (error != null) ErrorBox(error: error.message ?? "", lang: lang,),
                             Expanded(
                                 child: ListView(
                                     children: vm.filteredStations.map((station) =>

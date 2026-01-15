@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_error.dart';
 import 'error_sink.dart';
 
+/// Singleton class that stores [AppError]s on a [List]
 class ErrorNotifier extends ChangeNotifier implements ErrorSink {
     final List<AppError> _errorList = [];
 
@@ -17,11 +18,12 @@ class ErrorNotifier extends ChangeNotifier implements ErrorSink {
         notifyListeners();
     }
 
+    @override
+    AppError? getLastError() => _errorList.isEmpty ? null : _errorList.last;
+
+    @override
     void clear() {
         _errorList.clear();
         notifyListeners();
     }
-
-    @override
-    AppError? getLastError() => _errorList.isEmpty ? null : _errorList.last;
 }

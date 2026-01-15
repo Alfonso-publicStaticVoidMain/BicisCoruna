@@ -1,7 +1,6 @@
 import 'dart:io';
-
-import 'package:biciscoruna/error/error_sink.dart';
 import 'package:path_provider/path_provider.dart';
+import '../error/error_sink.dart';
 import '../localization/language.dart';
 
 class LangRepository {
@@ -25,10 +24,10 @@ class LangRepository {
                 return null;
             }
             return Language.fromString(await file.readAsString());
-        } catch (exception, stackTrace) {
+        } catch (obj, stackTrace) {
             errorSink.reportError(
-                message: "Error loading language: ${exception.toString()}",
-                cause: exception,
+                message: "Error loading language: ${obj.toString()}",
+                cause: obj,
                 stackTrace: stackTrace
             );
             return null;
@@ -41,10 +40,10 @@ class LangRepository {
             final File file = await localizationFile();
             await file.writeAsString(lang.name);
         }
-        catch (exception, stackTrace) {
+        catch (obj, stackTrace) {
             errorSink.reportError(
-                message: "Error saving language: ${exception.toString()}",
-                cause: exception,
+                message: "Error saving language: ${obj.toString()}",
+                cause: obj,
                 stackTrace: stackTrace
             );
         }

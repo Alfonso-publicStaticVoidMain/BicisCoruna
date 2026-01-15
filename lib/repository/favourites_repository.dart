@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'package:biciscoruna/error/error_sink.dart';
 import 'package:path_provider/path_provider.dart';
+import '../error/error_sink.dart';
 
 class FavouritesRepository {
 
@@ -28,10 +28,10 @@ class FavouritesRepository {
             final String contents = await file.readAsString();
             return _parseCsvFileContents(contents);
         }
-        catch (exception, stackTrace) {
+        catch (obj, stackTrace) {
             errorSink.reportError(
-                message: "Error loading favourites: ${exception.toString()}",
-                cause: exception,
+                message: "Error loading favourites: ${obj.toString()}",
+                cause: obj,
                 stackTrace: stackTrace
             );
             return {};
@@ -44,10 +44,10 @@ class FavouritesRepository {
             final File file = await _favouritesFile();
             await file.writeAsString(favSet.join(','), flush: true);
         }
-        catch (exception, stackTrace) {
+        catch (obj, stackTrace) {
             errorSink.reportError(
-                message: "Error saving favourites: ${exception.toString()}",
-                cause: exception,
+                message: "Error saving favourites: ${obj.toString()}",
+                cause: obj,
                 stackTrace: stackTrace
             );
             return;

@@ -5,16 +5,19 @@ enum Language {
     sp(LangKey.spanish),
     gal(LangKey.galician);
 
+    /// [LangKey] representing this language's name.
     final LangKey langKey;
 
     const Language(this.langKey);
 
-    factory Language.fromString(String s) =>
-        switch (s.trim().toLowerCase()) {
-            "en" => en,
-            "sp" => sp,
-            "gal" => gal,
-            _ => throw Exception("Unsupported language")
-        };
+    /// Gives the language whose name is the same as the given String. 'en' -> [Language.en], etc.
+    factory Language.fromString(String s) {
+        String actualName = s.trim().toLowerCase();
+        return Language.values
+            .firstWhere(
+                (lang) => lang.name == actualName,
+                orElse: () => throw Exception("Unsupported language $s")
+            );
+    }
 
 }

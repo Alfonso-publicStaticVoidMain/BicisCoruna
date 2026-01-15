@@ -16,4 +16,7 @@ class ConsoleLog extends ChangeNotifier implements ErrorSink {
     @override
     void reportError({String? message, Object? cause, StackTrace? stackTrace}) => print(message);
 
+    @override
+    void clear() { }
+
 }

@@ -5,9 +5,7 @@ import 'api_client.dart';
 class HttpApiClient implements ApiClient {
     final String rootUrl;
 
-    HttpApiClient({
-        this.rootUrl = "https://acoruna.publicbikesystem.net/customer/gbfs/v2/gl/",
-    });
+    HttpApiClient({this.rootUrl = "https://acoruna.publicbikesystem.net/customer/gbfs/v2/gl/"});
 
     @override
     Future<Map<String, dynamic>> getJson(

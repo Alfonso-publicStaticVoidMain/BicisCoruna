@@ -6,10 +6,7 @@ class Station {
     final StationInfo info;
     final StationStatus status;
 
-    const Station({
-        required this.info,
-        required this.status,
-    });
+    const Station({required this.info, required this.status});
 
     // Info fields
     String get id => info.stationId;
@@ -29,6 +26,7 @@ class Station {
     bool get isReturning => status.isReturning;
     List<VehicleAvailability> get vehicleTypesAvailable => status.vehicleTypesAvailable;
 
+    /// Creates a new [Station] with the given [StationStatus].
     Station withStatus(StationStatus status) => Station(info: info, status: status);
 
     @override

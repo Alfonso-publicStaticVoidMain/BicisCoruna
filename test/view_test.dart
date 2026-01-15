@@ -28,19 +28,35 @@ Future<void> main() async {
         testWidgets("User can search and favourite a station", (tester) async {
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
             await tester.pumpAndSettle();
+
+            // User types 'AB' on the search TextField
             await tester.enterText(find.byType(TextField), 'AB');
+
+            // Wait until the app starts filtering (350 ms)
             await tester.pump(const Duration(milliseconds: 400));
 
+            // Station s0 is found, with name 'ABC'
             expect(find.byKey(const Key('fav-0')), findsOneWidget);
+
+            // Station s2 is not found, with name 'XYZ'
             expect(find.byKey(const Key('fav-2')), findsNothing);
 
+            // Station s3 is found, with name 'AB'
+            expect(find.byKey(const Key('fav-3')), findsOneWidget);
+
+            // User taps fav button to make s0 a favourite
             await tester.tap(find.byKey(const Key('fav-0')));
             await tester.pump();
 
+            // User taps the button to only show favourites
             await tester.tap(find.byKey(const Key('showOnlyFavourites')));
             await tester.pump();
 
+            // Station s0 should still be found.
             expect(find.byKey(const Key('fav-0')), findsOneWidget);
+
+            // Station s3 should no longer be found, since it's not a favourite despite satisfying the query
+            expect(find.byKey(const Key('fav-3')), findsNothing);
         });
 
     });
@@ -71,6 +87,40 @@ Future<void> main() async {
             await tester.pump();
             expect(find.byType(ErrorBox), findsOneWidget);
         });
+    });
+
+    group("Language testing", () {
+
+        testWidgets("User can change the application language", (tester) async {
+            final svm = fakeStationViewModelBuilder();
+            final lvm = fakeLangViewModelBuilder(Language.en);
+
+            await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
+
+            await tester.pumpAndSettle();
+
+            // Initial language should be English
+            expect(lvm.language, Language.en);
+            expect(find.text(Language.en.name.toUpperCase()), findsOneWidget);
+
+            // Open language selector dialog
+            await tester.tap(find.text(Language.en.name.toUpperCase()));
+            await tester.pumpAndSettle();
+
+            // Dialog title should be visible
+            expect(find.byType(AlertDialog), findsOneWidget);
+
+            // Select a different language (Spanish)
+            await tester.tap(find.text(lvm.t(Language.sp.langKey)));
+            await tester.pumpAndSettle();
+
+            // Language should now be Spanish
+            expect(lvm.language, Language.sp);
+
+            // App bar button text should update accordingly
+            expect(find.text(Language.sp.name.toUpperCase()), findsOneWidget);
+        });
+
     });
 
 }

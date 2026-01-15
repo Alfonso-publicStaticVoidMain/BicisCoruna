@@ -38,6 +38,7 @@ class StationStatus {
                 .toList()
         );
 
+    /// The [lastReported] attribute formatted in format HH:mm.
     String get timeUpdated =>
         '${lastReported.hour.toString().padLeft(2, '0')}:${lastReported.minute.toString().padLeft(2, '0')}';
 }

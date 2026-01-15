@@ -1,10 +1,12 @@
 import 'package:biciscoruna/error/error_notifier.dart';
 import 'package:biciscoruna/error/error_sink.dart';
+import 'package:biciscoruna/localization/lang_key.dart';
 import 'package:biciscoruna/repository/favourites_repository.dart';
 import 'package:biciscoruna/repository/https_api_client.dart';
 import 'package:biciscoruna/repository/lang_repository.dart';
 import 'package:flutter/material.dart';
 import 'localization/localization_viewmodel.dart';
+import 'localization/translations.dart';
 import 'repository/station_repository.dart';
 import 'viewmodel/station_viewmodel.dart';
 import 'view/station_list_view.dart';
@@ -25,6 +27,8 @@ void main() async {
         errorNotifier
     );
 
+    Translations.validateTranslations(errorNotifier);
+
     runApp(MyApp(vm: viewModel, lang: langViewModel));
 }
 
@@ -41,7 +45,7 @@ class MyApp extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
         return MaterialApp(
-            title: 'Bike Stations',
+            title: lang.t(LangKey.appName),
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
                 useMaterial3: true,

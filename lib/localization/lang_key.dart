@@ -1,5 +1,7 @@
 enum LangKey {
     appName,
+
+    // View contents
     vehicle,
     vehicles,
     vehiclesAvailable,
@@ -8,7 +10,11 @@ enum LangKey {
     searchStations,
     lastUpdated,
     selectLanguage,
+    copyError,
+    errorCopied,
+
+    // Language names
     english,
     spanish,
-    galician
+    galician,
 }
