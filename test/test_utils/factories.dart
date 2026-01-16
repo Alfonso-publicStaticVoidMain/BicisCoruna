@@ -1,3 +1,4 @@
+import 'package:biciscoruna/error/error_sink.dart';
 import 'package:biciscoruna/localization/language.dart';
 import 'package:biciscoruna/localization/localization_viewmodel.dart';
 import 'package:biciscoruna/models/station.dart';
@@ -39,6 +40,7 @@ Station stationBuilder({
 );
 
 StationViewModel fakeStationViewModelBuilder({
+    ErrorSink? errorSink,
     List<Station> stations = const [],
     Set<String> favourites = const {},
     String searchQuery = "",
@@ -49,7 +51,7 @@ StationViewModel fakeStationViewModelBuilder({
 }) => StationViewModel(
     FakeStationRepository(stations),
     FakeFavRepository(favourites),
-    ConsoleLog(),
+    errorSink ?? ConsoleLog(),
     StationViewState(
         stations: stations,
         favourites: favourites,
@@ -60,8 +62,8 @@ StationViewModel fakeStationViewModelBuilder({
     )
 );
 
-LocalizationViewModel fakeLangViewModelBuilder(Language lang) =>
-    LocalizationViewModel(lang, FakeLangRepository(lang), ConsoleLog());
+LocalizationViewModel fakeLangViewModelBuilder(Language lang, {ErrorSink? errorSink}) =>
+    LocalizationViewModel(lang, FakeLangRepository(lang), errorSink ?? ConsoleLog());
 
 Map<String, dynamic> infoJsonBuilder(int id, String name) =>
     {

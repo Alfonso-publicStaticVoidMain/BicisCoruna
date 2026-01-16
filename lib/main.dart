@@ -1,15 +1,15 @@
-import 'package:biciscoruna/error/error_notifier.dart';
-import 'package:biciscoruna/error/error_sink.dart';
-import 'package:biciscoruna/localization/lang_key.dart';
-import 'package:biciscoruna/repository/favourites_repository.dart';
-import 'package:biciscoruna/repository/https_api_client.dart';
-import 'package:biciscoruna/repository/lang_repository.dart';
-import 'package:flutter/material.dart';
+import 'error/error_notifier.dart';
+import 'error/error_sink.dart';
+import 'localization/lang_key.dart';
 import 'localization/localization_viewmodel.dart';
 import 'localization/translations.dart';
+import 'repository/favourites_repository.dart';
+import 'repository/https_api_client.dart';
+import 'repository/lang_repository.dart';
 import 'repository/station_repository.dart';
 import 'viewmodel/station_viewmodel.dart';
 import 'view/station_list_view.dart';
+import 'package:flutter/material.dart';
 
 void main() async {
     WidgetsFlutterBinding.ensureInitialized();
@@ -17,13 +17,13 @@ void main() async {
     ErrorSink errorNotifier = ErrorNotifier();
 
     final viewModel = await StationViewModel.init(
-        StationRepository(HttpApiClient(), errorNotifier),
-        FavouritesRepository("/favourites.csv", errorNotifier),
+        StationRepository(HttpApiClient()),
+        FavouritesRepository("/favourites.csv"),
         errorNotifier
     );
 
     final langViewModel = await LocalizationViewModel.init(
-        LangRepository("/language.txt", errorNotifier),
+        LangRepository("/language.txt"),
         errorNotifier
     );
 

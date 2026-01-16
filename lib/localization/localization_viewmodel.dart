@@ -36,9 +36,17 @@ class LocalizationViewModel extends ChangeNotifier {
     /// Updates the language if the new one is different, then saves it to the local file and notifies listeners.
     Future<void> setLanguage(Language newLanguage) async {
         if (_language == newLanguage) return;
-        await langRepository.saveLanguage(newLanguage);
-        _language = newLanguage;
-        notifyListeners();
+        try {
+            await langRepository.saveLanguage(newLanguage);
+            _language = newLanguage;
+            notifyListeners();
+        } catch (obj, stackTrace) {
+            errorSink.reportError(
+                message: "Error saving the current language: ${obj.toString()}",
+                cause: obj,
+                stackTrace: stackTrace
+            );
+        }
     }
 
     /// Translates a language key to the current language of the viewmodel.
@@ -47,8 +55,20 @@ class LocalizationViewModel extends ChangeNotifier {
     /// Loads the language stored in the local file and sets it. If the file doesn't exist, creates one containing the
     /// [_default] language's code.
     Future<void> _loadLanguage() async {
-        final Language lang = await langRepository.getLanguage() ?? _default;
-        setLanguage(lang);
+        try {
+            final Language lang = await langRepository.getLanguage() ?? _default;
+            setLanguage(lang);
+        } catch (obj, stackTrace) {
+            errorSink.reportError(
+                message: "Error loading language: ${obj.toString()}",
+                cause: obj,
+                stackTrace: stackTrace
+            );
+        }
     }
+
+    /// Same as [_loadLanguage], but visible for testing.
+    @visibleForTesting
+    Future<void> loadLanguage() async => _loadLanguage();
 
 }

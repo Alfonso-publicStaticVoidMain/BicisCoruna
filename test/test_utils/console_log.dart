@@ -3,7 +3,6 @@ import 'package:biciscoruna/error/error_sink.dart';
 import 'package:flutter/cupertino.dart';
 
 class ConsoleLog extends ChangeNotifier implements ErrorSink {
-
     AppError? _error;
 
     static final ConsoleLog _instance = ConsoleLog._();
@@ -13,7 +12,7 @@ class ConsoleLog extends ChangeNotifier implements ErrorSink {
     factory ConsoleLog() => _instance;
 
     @override
-    AppError? getLastError() => _error;
+    AppError? getLastError() => (_error == null || _error!.dismissed) ? null : _error;
 
     @override
     void reportError({String? message, Object? cause, StackTrace? stackTrace}) {
@@ -26,8 +25,6 @@ class ConsoleLog extends ChangeNotifier implements ErrorSink {
     void clear() { _error = null; }
 
     @override
-    void dismiss(AppError error) {
-        if (_error == error) _error = error.dismiss();
-    }
+    void dismiss(AppError error) { if (_error == error) _error = error.dismiss(); }
 
 }

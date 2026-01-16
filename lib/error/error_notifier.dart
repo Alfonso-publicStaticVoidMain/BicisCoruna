@@ -20,7 +20,7 @@ class ErrorNotifier extends ChangeNotifier implements ErrorSink {
 
     @override
     AppError? getLastError() {
-        final activeErrors = _errorList.where((e) => !e.dismissed);
+        final Iterable<AppError> activeErrors = _errorList.where((e) => !e.dismissed);
         return activeErrors.isEmpty ? null : activeErrors.last;
     }
 
@@ -32,7 +32,7 @@ class ErrorNotifier extends ChangeNotifier implements ErrorSink {
 
     @override
     void dismiss(AppError error) {
-        final index = _errorList.indexOf(error);
+        final int index = _errorList.indexOf(error);
         if (index == -1) return;
 
         _errorList[index] = error.dismiss();

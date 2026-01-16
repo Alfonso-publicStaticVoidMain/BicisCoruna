@@ -68,6 +68,7 @@ Future<void> main() async {
 
             expect(() => StationInfo.fromJson(stationInfoJson), throwsA(anything));
         });
+
     });
 
     group("Parsing StationStatus", () {
@@ -166,6 +167,7 @@ Future<void> main() async {
 
             expect(() => StationStatus.fromJson(stationStatusJson), throwsA(anything));
         });
+
     });
 
     group("Parsing VehicleAvailability", () {
@@ -214,6 +216,7 @@ Future<void> main() async {
 
             expect(() => VehicleAvailability.fromJson(vehicleAvailabilityJson), throwsA(anything));
         });
+
     });
 
 }

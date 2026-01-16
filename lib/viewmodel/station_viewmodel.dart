@@ -65,9 +65,18 @@ class StationViewModel extends ChangeNotifier {
 
     /// Loads the [Station]s from the [repository] and updates the state with them.
     Future<void> _loadStations() async {
-        _updateState(isLoading: true);
-        final stations = await repository.getStations();
-        _updateState(stations: stations, isLoading: false);
+        try {
+            _updateState(isLoading: true);
+            final stations = await repository.getStations();
+            _updateState(stations: stations, isLoading: false);
+        } catch (obj, stackTrace) {
+            errorSink.reportError(
+                message: "Error loading stations: ${obj.toString()}",
+                cause: obj,
+                stackTrace: stackTrace
+            );
+            _updateState(isLoading: false);
+        }
     }
 
     /// Same as [_loadStations], but visible for testing.
@@ -76,10 +85,23 @@ class StationViewModel extends ChangeNotifier {
 
     /// Loads the favourite ids from the [favsRepository] and updates the state with them.
     Future<void> _loadFavourites() async {
-        _updateState(isLoading: true);
-        final favourites = await favsRepository.getFavourites();
-        _updateState(favourites: favourites, isLoading: false);
+        try {
+            _updateState(isLoading: true);
+            final favourites = await favsRepository.getFavourites();
+            _updateState(favourites: favourites, isLoading: false);
+        } catch (obj, stackTrace) {
+            errorSink.reportError(
+                message: "Error loading favourites: ${obj.toString()}",
+                cause: obj,
+                stackTrace: stackTrace
+            );
+            _updateState(isLoading: false);
+        }
     }
+
+    /// Same as [_loadFavourites], but visible for testing.
+    @visibleForTesting
+    Future<void> loadFavourites() async => _loadFavourites();
 
     /// Adds the given station id to the favourites set, and saves it to the local file and the class's [_state].
     Future<void> toggleFavourite(String stationId) async {
@@ -89,8 +111,17 @@ class StationViewModel extends ChangeNotifier {
             ? newFavourites.remove(stationId)
             : newFavourites.add(stationId);
 
-        await favsRepository.saveFavourites(newFavourites);
-        _updateState(favourites: newFavourites);
+        try {
+            await favsRepository.saveFavourites(newFavourites);
+            _updateState(favourites: newFavourites);
+        } catch (obj, stackTrace) {
+            errorSink.reportError(
+                message: "Error saving favourites: ${obj.toString()}",
+                cause: obj,
+                stackTrace: stackTrace
+            );
+            _updateState(isLoading: false);
+        }
     }
 
     /// Sets the [_state] to contain the given search query.
@@ -137,26 +168,31 @@ class StationViewModel extends ChangeNotifier {
     /// Starts the timer to refresh the status of the [Station]s every interval duration (default 15 seconds).
     void _startAutoRefresh({Duration interval = const Duration(seconds: 15)}) {
         _pollingTimer?.cancel();
-        _pollingTimer = Timer.periodic(interval, (_) async {
-            try { await _refreshStatuses(); }
-            catch (_) { }
-        });
+        _pollingTimer = Timer.periodic(interval, (_) async => await _refreshStatuses());
     }
 
     /// Updates the status of the [Station]s into new objects and updates the [_status] with them.
     Future<void> _refreshStatuses() async {
         if (_state.stations.isEmpty) return;
 
-        final Map<String, StationStatus> statusById = {
-            for (final status in await repository.fetchStationStatus()) status.stationId : status
-        };
+        try {
+            final Map<String, StationStatus> statusById = {
+                for (final status in await repository.fetchStationStatus()) status.stationId : status
+            };
 
-        _updateState(
-            stations: _state.stations
-                .map((station) => statusById[station.id] != null ? station.withStatus(statusById[station.id]!) : station)
-                .toList(),
-            isLoading: false
-        );
+            _updateState(
+                stations: _state.stations
+                    .map((s) => statusById[s.id] != null ? s.withStatus(statusById[s.id]!) : s)
+                    .toList(),
+                isLoading: false
+            );
+        } catch (obj, stackTrace) {
+            errorSink.reportError(
+                message: "Error refreshing station status: ${obj.toString()}",
+                cause: obj,
+                stackTrace: stackTrace
+            );
+        }
     }
 
     /// Cancels and sets to null the [_pollingTimer] and [_debounceTimer] attributes as well as calling the parent

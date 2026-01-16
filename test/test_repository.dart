@@ -1,8 +1,6 @@
 import 'package:biciscoruna/repository/https_api_client.dart';
 import 'package:biciscoruna/repository/station_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'test_utils/console_log.dart';
 import 'test_utils/factories.dart';
 import 'test_utils/fake_api_client.dart';
 
@@ -36,7 +34,7 @@ Future<void> main() async {
         };
 
         final fakeApiClient = FakeApiClient(endpointMapper);
-        final stationRepository = StationRepository(fakeApiClient, ConsoleLog());
+        final stationRepository = StationRepository(fakeApiClient);
 
         test("Merging in the repo ignores infos without status and statuses without info", () async {
             final stations = await stationRepository.getStations();
@@ -51,10 +49,11 @@ Future<void> main() async {
                 expect(station.info.stationId, station.status.stationId);
             }
         });
+
     });
 
     group("Testing real data", () {
-        final stationRepository = StationRepository(HttpApiClient(), ConsoleLog());
+        final stationRepository = StationRepository(HttpApiClient());
 
         test("Stations created with real data have consistent ids", () async {
             final stations = await stationRepository.getStations();
@@ -62,6 +61,7 @@ Future<void> main() async {
                 expect(station.info.stationId, station.status.stationId);
             }
         });
+
     });
 
 }

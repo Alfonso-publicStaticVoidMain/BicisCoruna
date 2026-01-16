@@ -1,7 +1,6 @@
 import 'package:biciscoruna/error/error_notifier.dart';
 import 'package:biciscoruna/error/error_sink.dart';
 import 'package:biciscoruna/localization/language.dart';
-import 'package:biciscoruna/repository/https_api_client.dart';
 import 'package:biciscoruna/view/error_box.dart';
 import 'package:biciscoruna/view/station_list_view.dart';
 import 'package:biciscoruna/viewmodel/station_view_state.dart';
@@ -14,16 +13,17 @@ import 'test_utils/fake_fav_repository.dart';
 
 Future<void> main() async {
 
-    final s0 = stationBuilder(id: 0, name: "ABC", capacity: 10, bikesAvailable: 5);
-    final s1 = stationBuilder(id: 1, name: "CDE", capacity: 20, bikesAvailable: 5);
-    final s2 = stationBuilder(id: 2, name: "XYZ", capacity: 15, bikesAvailable: 10);
-    final s3 = stationBuilder(id: 3, name: "AB", capacity: 1, bikesAvailable: 1);
-
-    final fakeStations = [s0, s1, s2, s3];
-
     group("View usage flow test", () {
+        final s0 = stationBuilder(id: 0, name: "ABC", capacity: 10, bikesAvailable: 5);
+        final s1 = stationBuilder(id: 1, name: "CDE", capacity: 20, bikesAvailable: 5);
+        final s2 = stationBuilder(id: 2, name: "XYZ", capacity: 15, bikesAvailable: 10);
+        final s3 = stationBuilder(id: 3, name: "AB", capacity: 1, bikesAvailable: 1);
+
+        final fakeStations = [s0, s1, s2, s3];
+
         final svm = fakeStationViewModelBuilder(stations: fakeStations);
         final lvm = fakeLangViewModelBuilder(Language.en);
+
         testWidgets("User can search and favourite a station", (tester) async {
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
             await tester.pumpAndSettle();
@@ -56,42 +56,51 @@ Future<void> main() async {
 
             // Station s3 should no longer be found, since it's not a favourite despite satisfying the query
             expect(find.byKey(const Key('fav-3')), findsNothing);
+
         });
 
     });
 
     group("Loading and Error state is properly represented", () {
+
         final lvm = fakeLangViewModelBuilder(Language.en);
+
         testWidgets("Loading icon appears", (tester) async {
             final svm = fakeStationViewModelBuilder(isLoading: true);
+
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
             await tester.pump();
+
             expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
         });
 
         testWidgets("ErrorBox appears", (tester) async {
             ErrorSink realErrorSink = ErrorNotifier();
+
             final svm = StationViewModel(
-                FailedStationRepository(
-                    "This repository was meant to fail",
-                    HttpApiClient(),
-                    realErrorSink
-                ),
+                FailedStationRepository("This repository was meant to fail",),
                 FakeFavRepository({}),
                 realErrorSink,
                 StationViewState.initial()
             );
+
             svm.loadStations();
+
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
             await tester.pump();
+
             expect(find.byType(ErrorBox), findsOneWidget);
+
         });
+
     });
 
     group("Language testing", () {
-        final lvm = fakeLangViewModelBuilder(Language.en);
-        final svm = fakeStationViewModelBuilder();
+
         testWidgets("User can change the application language", (tester) async {
+            final lvm = fakeLangViewModelBuilder(Language.en);
+            final svm = fakeStationViewModelBuilder();
 
             await tester.pumpWidget(MaterialApp(home: StationListView(vm: svm, lang: lvm)));
             await tester.pumpAndSettle();
@@ -104,7 +113,7 @@ Future<void> main() async {
             await tester.tap(find.text(Language.en.name.toUpperCase()));
             await tester.pumpAndSettle();
 
-            // Dialog title should be visible
+            // Dialog should be visible
             expect(find.byType(AlertDialog), findsOneWidget);
 
             // Select a different language (Spanish)
@@ -116,6 +125,7 @@ Future<void> main() async {
 
             // App bar button text should update accordingly
             expect(find.text(Language.sp.name.toUpperCase()), findsOneWidget);
+
         });
 
     });
