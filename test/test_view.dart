@@ -37,7 +37,7 @@ Future<void> main() async {
             // Station s0, with name 'ABC', should be found
             expect(find.byKey(const Key('fav-0')), findsOneWidget);
 
-            // Station s1, with name 'XYZ', should not be found, as it doesn't satisfy the query
+            // Station s1, with name 'CDE', should not be found, as it doesn't satisfy the query
             expect(find.byKey(const Key('fav-1')), findsNothing);
 
             // Station s2, with name 'XYZ', should not be found, as it doesn't satisfy the query
