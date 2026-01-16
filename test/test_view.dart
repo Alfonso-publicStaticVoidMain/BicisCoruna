@@ -37,6 +37,9 @@ Future<void> main() async {
             // Station s0, with name 'ABC', should be found
             expect(find.byKey(const Key('fav-0')), findsOneWidget);
 
+            // Station s1, with name 'XYZ', should not be found, as it doesn't satisfy the query
+            expect(find.byKey(const Key('fav-1')), findsNothing);
+
             // Station s2, with name 'XYZ', should not be found, as it doesn't satisfy the query
             expect(find.byKey(const Key('fav-2')), findsNothing);
 
@@ -47,6 +50,9 @@ Future<void> main() async {
             await tester.tap(find.byKey(const Key('fav-0')));
             await tester.pump();
 
+            // Now the viewmodel should reflect the change
+            expect({"0"}, svm.state.favourites);
+
             // User taps the button to only show favourites
             await tester.tap(find.byKey(const Key('showOnlyFavourites')));
             await tester.pump();
@@ -56,6 +62,12 @@ Future<void> main() async {
 
             // Station s3 should no longer be found, since it's not a favourite despite satisfying the query
             expect(find.byKey(const Key('fav-3')), findsNothing);
+
+            // Station s1 should still be missing
+            expect(find.byKey(const Key('fav-1')), findsNothing);
+
+            // Station s2 should still be missing
+            expect(find.byKey(const Key('fav-2')), findsNothing);
 
         });
 
