@@ -57,7 +57,7 @@ Future<void> main() async {
         test("Viewmodel loads the correct favourites into its state from the favs repo", () async {
             final Set<String> favIds123 = {"1", "2", "3"};
             final favsRepo = FakeFavRepository(favIds123);
-            final vm = await StationViewModel.init(stationRepository, FakeFavRepository({}), ConsoleLog());
+            final vm = await StationViewModel.init(stationRepository, favsRepo, ConsoleLog());
             expect(favIds123, vm.state.favourites);
         });
 
